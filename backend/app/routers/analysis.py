@@ -12,6 +12,7 @@ from ..ai_services.ai_service import analyze_safety_report
 from ..ai_services.signal_correlation import detect_latent_weak_signals_in_text
 from ..ai_services.safety_validity import classify_safety_observation_validity
 from ..ai_services.context_analyzer import classify_incident_category
+from ..ai_services.sif_assessment import classify_risk_level
 from ..ai_services.voice_translation import translate_to_safety_english
 
 router = APIRouter(prefix="/api/analysis", tags=["AI Analysis"])
@@ -223,13 +224,20 @@ def handle_live_analysis(payload: LiveAnalysisRequest) -> Dict[str, Any]:
         "Line of Fire (LSR-04)" if sif_val == "YES" else "General Workplace Housekeeping Standards"
     )
 
+    sb = raw_result.get("score_breakdown") or {}
     return {
         "report_name": payload.report_name or f"{hazard} ({report_location})",
         "determination_status": final_decision,
         "sif_precursor": sif_val,
         "sif_potential_score": risk_score,
+        "risk_score": risk_score,
+        "risk_level": classify_risk_level(risk_score),
         "confidence": confidence,
         "hazard": hazard,
+        "all_detected_hazards": raw_result.get("all_detected_hazards", []),
+        "interaction_detected": bool(sb.get("interaction_detected")),
+        "interaction_name": sb.get("interaction_name"),
+        "ml_model_used": sb.get("multi_hazard_ml_model") or raw_result.get("ml_model"),
         "location": report_location,
         "energy_vector": energy,
         "worker_exposure": exposure,

@@ -592,8 +592,9 @@ def compute_gated_monotonic_risk_score(
         text, e_u, ex_u, b_eff
     )
 
-    final_score = int(round(max(continuous_score, float(override_floor))))
-    final_score = max(0, min(100, final_score))
+    base_individual_score = int(round(max(continuous_score, float(override_floor))))
+    base_individual_score = max(0, min(100, base_individual_score))
+    final_score = base_individual_score
 
     interaction_res: Dict[str, Any] = {"interaction_detected": False}
     if ex_u > 0.01 and b_fail > 0.01:
@@ -652,6 +653,7 @@ def compute_gated_monotonic_risk_score(
         "modified_likelihood": round(modified_likelihood, 3),
         "continuous_score": round(continuous_score, 1),
         "override_floor": override_floor,
+        "individual_base_score": base_individual_score,
         "final_score": final_score,
         "risk_tier": risk_tier,
         "override_rule_applied": primary_override,

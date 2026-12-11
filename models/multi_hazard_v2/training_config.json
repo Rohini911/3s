@@ -1,6 +1,6 @@
 {
   "model_version": "2.0.0",
-  "trained_at_utc": "2026-12-11T15:36:43.159587+00:00",
+  "trained_at_utc": "2026-12-11T16:42:15.206963+00:00",
   "dataset_path": "ml/multi_hazard_data/clean_combination_training_dataset.csv",
   "split_strategy": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42) grouped by canonical hazard signature",
   "split_sizes": {

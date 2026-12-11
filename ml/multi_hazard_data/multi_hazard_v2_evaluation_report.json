@@ -13,9 +13,9 @@
   },
   "validation_model_comparison": {
     "logistic_regression": {
-      "val_accuracy": 0.7549,
-      "val_macro_f1": 0.6346,
-      "val_weighted_f1": 0.819
+      "val_accuracy": 0.7745,
+      "val_macro_f1": 0.6474,
+      "val_weighted_f1": 0.8364
     },
     "random_forest": {
       "val_accuracy": 0.9314,
@@ -109,18 +109,18 @@
     }
   },
   "feature_importances": {
-    "energy_diversity": 0.3749,
-    "family_diversity": 0.0455,
+    "energy_diversity": 0.3759,
+    "family_diversity": 0.0488,
     "has_fuel_ignition": 0.0,
-    "has_energy_exposure": 0.0023,
-    "has_energy_barrier": 0.0269,
-    "has_egress_fire": 0.1336,
-    "barrier_fail_count": 0.0245,
+    "has_energy_exposure": 0.0014,
+    "has_energy_barrier": 0.0237,
+    "has_egress_fire": 0.1335,
+    "barrier_fail_count": 0.0279,
     "exposure_count": 0.0005,
-    "mean_ml_prob": 0.0702,
-    "max_indiv_norm": 0.1337,
-    "mean_indiv_norm": 0.1408,
-    "group_size": 0.0471
+    "mean_ml_prob": 0.072,
+    "max_indiv_norm": 0.1282,
+    "mean_indiv_norm": 0.1409,
+    "group_size": 0.0474
   },
   "comparison_vs_existing_v1_model": {
     "existing_v1_model": "models/multi_hazard/multi_hazard_interaction_model.joblib",
