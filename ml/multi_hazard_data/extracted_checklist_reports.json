@@ -1,0 +1,787 @@
+{
+  "checklist_categories_count": 3,
+  "checklist_factors_count": 30,
+  "checklist_factors": [
+    {
+      "label": "Slip, Trip or Fall Risk",
+      "category": "NEAR_MISS",
+      "family": "SLIP_TRIP_SURFACE",
+      "roles": [
+        "SURFACE_SLIP_TRIP",
+        "UNSAFE_CONDITION_SURFACE"
+      ],
+      "energies": [
+        "GRAVITY",
+        "KINETIC"
+      ],
+      "base_severity": 3,
+      "barrier_failure": false,
+      "exposure_pathway": false
+    },
+    {
+      "label": "Working at Height",
+      "category": "NEAR_MISS",
+      "family": "GRAVITY_HEIGHT",
+      "roles": [
+        "HIGH_ENERGY_SOURCE",
+        "WORK_AT_HEIGHT"
+      ],
+      "energies": [
+        "GRAVITY"
+      ],
+      "base_severity": 7,
+      "barrier_failure": false,
+      "exposure_pathway": true
+    },
+    {
+      "label": "Dropped Object",
+      "category": "NEAR_MISS",
+      "family": "SUSPENDED_LOAD",
+      "roles": [
+        "DROPPED_OBJECT",
+        "HIGH_ENERGY_SOURCE"
+      ],
+      "energies": [
+        "GRAVITY"
+      ],
+      "base_severity": 7,
+      "barrier_failure": false,
+      "exposure_pathway": false
+    },
+    {
+      "label": "Near Miss with Vehicle",
+      "category": "NEAR_MISS",
+      "family": "VEHICLE_TRAFFIC",
+      "roles": [
+        "HIGH_ENERGY_SOURCE",
+        "MOVING_VEHICLE"
+      ],
+      "energies": [
+        "KINETIC"
+      ],
+      "base_severity": 7,
+      "barrier_failure": false,
+      "exposure_pathway": true
+    },
+    {
+      "label": "Near Miss with Moving Equipment",
+      "category": "NEAR_MISS",
+      "family": "MOVING_MACHINERY",
+      "roles": [
+        "HIGH_ENERGY_SOURCE",
+        "MOVING_MACHINERY"
+      ],
+      "energies": [
+        "KINETIC"
+      ],
+      "base_severity": 7,
+      "barrier_failure": false,
+      "exposure_pathway": true
+    },
+    {
+      "label": "Equipment Failure",
+      "category": "NEAR_MISS",
+      "family": "EQUIPMENT_FAILURE",
+      "roles": [
+        "CONTAINMENT_WEAKNESS",
+        "EQUIPMENT_FAILURE"
+      ],
+      "energies": [],
+      "base_severity": 5,
+      "barrier_failure": true,
+      "exposure_pathway": false
+    },
+    {
+      "label": "Electrical Hazard",
+      "category": "NEAR_MISS",
+      "family": "ELECTRICAL",
+      "roles": [
+        "ELECTRICAL_ENERGY",
+        "HIGH_ENERGY_SOURCE",
+        "IGNITION_SOURCE"
+      ],
+      "energies": [
+        "ELECTRICAL"
+      ],
+      "base_severity": 7,
+      "barrier_failure": false,
+      "exposure_pathway": false
+    },
+    {
+      "label": "Fire or Explosion Risk",
+      "category": "NEAR_MISS",
+      "family": "IGNITION_FIRE",
+      "roles": [
+        "FIRE_THERMAL",
+        "HIGH_ENERGY_SOURCE",
+        "IGNITION_SOURCE"
+      ],
+      "energies": [
+        "THERMAL"
+      ],
+      "base_severity": 8,
+      "barrier_failure": false,
+      "exposure_pathway": false
+    },
+    {
+      "label": "Gas or Chemical Leak",
+      "category": "NEAR_MISS",
+      "family": "GAS_CHEMICAL_LEAK",
+      "roles": [
+        "CHEMICAL_TOXIC",
+        "FUEL_GAS_RELEASE",
+        "HIGH_ENERGY_SOURCE"
+      ],
+      "energies": [
+        "CHEMICAL",
+        "HIGH_PRESSURE / PNEUMATIC / HYDRAULIC"
+      ],
+      "base_severity": 7,
+      "barrier_failure": false,
+      "exposure_pathway": false
+    },
+    {
+      "label": "Unsafe Work Permit / LOTO Issue",
+      "category": "NEAR_MISS",
+      "family": "BARRIER_LOTO_PTW",
+      "roles": [
+        "BARRIER_FAILURE",
+        "LOTO_PTW_DEFICIT"
+      ],
+      "energies": [],
+      "base_severity": 6,
+      "barrier_failure": true,
+      "exposure_pathway": false
+    },
+    {
+      "label": "PPE Not Used",
+      "category": "UNSAFE_ACT",
+      "family": "PPE_DEFICIT",
+      "roles": [
+        "BARRIER_FAILURE",
+        "PPE_DEFICIT"
+      ],
+      "energies": [],
+      "base_severity": 4,
+      "barrier_failure": true,
+      "exposure_pathway": false
+    },
+    {
+      "label": "Incorrect PPE Used",
+      "category": "UNSAFE_ACT",
+      "family": "PPE_DEFICIT",
+      "roles": [
+        "BARRIER_FAILURE",
+        "PPE_DEFICIT"
+      ],
+      "energies": [],
+      "base_severity": 4,
+      "barrier_failure": true,
+      "exposure_pathway": false
+    },
+    {
+      "label": "Procedure Not Followed",
+      "category": "UNSAFE_ACT",
+      "family": "PROCEDURAL_DEFICIT",
+      "roles": [
+        "BARRIER_FAILURE",
+        "PROCEDURAL_VIOLATION"
+      ],
+      "energies": [],
+      "base_severity": 5,
+      "barrier_failure": true,
+      "exposure_pathway": false
+    },
+    {
+      "label": "Unsafe Operation",
+      "category": "UNSAFE_ACT",
+      "family": "UNSAFE_OPERATION",
+      "roles": [
+        "IGNITION_CAPABLE_WORK",
+        "UNSAFE_ACT_OPERATION"
+      ],
+      "energies": [
+        "KINETIC"
+      ],
+      "base_severity": 5,
+      "barrier_failure": false,
+      "exposure_pathway": true
+    },
+    {
+      "label": "Working at Height Without Protection",
+      "category": "UNSAFE_ACT",
+      "family": "HEIGHT_BARRIER_DEFICIT",
+      "roles": [
+        "BARRIER_FAILURE",
+        "EXPOSURE_PATHWAY",
+        "HIGH_ENERGY_SOURCE",
+        "WORK_AT_HEIGHT"
+      ],
+      "energies": [
+        "GRAVITY"
+      ],
+      "base_severity": 8,
+      "barrier_failure": true,
+      "exposure_pathway": true
+    },
+    {
+      "label": "Unsafe Manual Handling",
+      "category": "UNSAFE_ACT",
+      "family": "MANUAL_HANDLING",
+      "roles": [
+        "MANUAL_HANDLING"
+      ],
+      "energies": [
+        "KINETIC"
+      ],
+      "base_severity": 3,
+      "barrier_failure": false,
+      "exposure_pathway": true
+    },
+    {
+      "label": "Entering Restricted Areas",
+      "category": "UNSAFE_ACT",
+      "family": "EXPOSURE_RESTRICTED",
+      "roles": [
+        "EXPOSURE_PATHWAY",
+        "RESTRICTED_ENTRY"
+      ],
+      "energies": [],
+      "base_severity": 5,
+      "barrier_failure": true,
+      "exposure_pathway": true
+    },
+    {
+      "label": "Entering Line of Fire",
+      "category": "UNSAFE_ACT",
+      "family": "LINE_OF_FIRE",
+      "roles": [
+        "EXPOSURE_PATHWAY",
+        "LINE_OF_FIRE"
+      ],
+      "energies": [],
+      "base_severity": 6,
+      "barrier_failure": false,
+      "exposure_pathway": true
+    },
+    {
+      "label": "Standing Under Suspended Loads",
+      "category": "UNSAFE_ACT",
+      "family": "SUSPENDED_LOAD",
+      "roles": [
+        "DROPPED_OBJECT",
+        "EXPOSURE_PATHWAY",
+        "LINE_OF_FIRE"
+      ],
+      "energies": [
+        "GRAVITY"
+      ],
+      "base_severity": 8,
+      "barrier_failure": false,
+      "exposure_pathway": true
+    },
+    {
+      "label": "Removing Machine Guards",
+      "category": "UNSAFE_ACT",
+      "family": "MACHINE_GUARDING",
+      "roles": [
+        "BARRIER_FAILURE",
+        "GUARD_DEFICIT"
+      ],
+      "energies": [],
+      "base_severity": 6,
+      "barrier_failure": true,
+      "exposure_pathway": false
+    },
+    {
+      "label": "Uneven or Slippery Surface",
+      "category": "UNSAFE_CONDITION",
+      "family": "SLIP_TRIP_SURFACE",
+      "roles": [
+        "SURFACE_SLIP_TRIP",
+        "UNSAFE_CONDITION_SURFACE"
+      ],
+      "energies": [
+        "GRAVITY"
+      ],
+      "base_severity": 3,
+      "barrier_failure": false,
+      "exposure_pathway": false
+    },
+    {
+      "label": "Poor Lighting",
+      "category": "UNSAFE_CONDITION",
+      "family": "VISIBILITY_DEFICIT",
+      "roles": [
+        "VISIBILITY_DEFICIT"
+      ],
+      "energies": [],
+      "base_severity": 3,
+      "barrier_failure": false,
+      "exposure_pathway": false
+    },
+    {
+      "label": "Unsafe Access",
+      "category": "UNSAFE_CONDITION",
+      "family": "ACCESS_DEFICIT",
+      "roles": [
+        "ACCESS_DEFICIT",
+        "EXPOSURE_PATHWAY"
+      ],
+      "energies": [
+        "GRAVITY"
+      ],
+      "base_severity": 4,
+      "barrier_failure": true,
+      "exposure_pathway": true
+    },
+    {
+      "label": "Blocked Emergency Exit",
+      "category": "UNSAFE_CONDITION",
+      "family": "EGRESS_OBSTRUCTION",
+      "roles": [
+        "BARRIER_FAILURE",
+        "EGRESS_OBSTRUCTION"
+      ],
+      "energies": [],
+      "base_severity": 5,
+      "barrier_failure": true,
+      "exposure_pathway": false
+    },
+    {
+      "label": "Exposed Electrical Wiring",
+      "category": "UNSAFE_CONDITION",
+      "family": "ELECTRICAL",
+      "roles": [
+        "BARRIER_FAILURE",
+        "ELECTRICAL_ENERGY",
+        "HIGH_ENERGY_SOURCE",
+        "IGNITION_SOURCE"
+      ],
+      "energies": [
+        "ELECTRICAL"
+      ],
+      "base_severity": 7,
+      "barrier_failure": true,
+      "exposure_pathway": false
+    },
+    {
+      "label": "Fire Hazard",
+      "category": "UNSAFE_CONDITION",
+      "family": "IGNITION_FIRE",
+      "roles": [
+        "FIRE_THERMAL",
+        "HIGH_ENERGY_SOURCE",
+        "IGNITION_SOURCE"
+      ],
+      "energies": [
+        "THERMAL"
+      ],
+      "base_severity": 7,
+      "barrier_failure": false,
+      "exposure_pathway": false
+    },
+    {
+      "label": "Gas Leak",
+      "category": "UNSAFE_CONDITION",
+      "family": "GAS_CHEMICAL_LEAK",
+      "roles": [
+        "FUEL_GAS_RELEASE",
+        "HIGH_ENERGY_SOURCE"
+      ],
+      "energies": [
+        "CHEMICAL",
+        "HIGH_PRESSURE / PNEUMATIC / HYDRAULIC"
+      ],
+      "base_severity": 7,
+      "barrier_failure": false,
+      "exposure_pathway": false
+    },
+    {
+      "label": "Oil or Chemical Spill",
+      "category": "UNSAFE_CONDITION",
+      "family": "CHEMICAL_SPILL",
+      "roles": [
+        "CHEMICAL_TOXIC",
+        "FUEL_LIQUID_SPILL",
+        "SURFACE_SLIP_TRIP"
+      ],
+      "energies": [
+        "CHEMICAL"
+      ],
+      "base_severity": 5,
+      "barrier_failure": false,
+      "exposure_pathway": false
+    },
+    {
+      "label": "Unprotected Moving Machinery",
+      "category": "UNSAFE_CONDITION",
+      "family": "MOVING_MACHINERY",
+      "roles": [
+        "BARRIER_FAILURE",
+        "HIGH_ENERGY_SOURCE",
+        "MOVING_MACHINERY"
+      ],
+      "energies": [
+        "KINETIC"
+      ],
+      "base_severity": 7,
+      "barrier_failure": true,
+      "exposure_pathway": false
+    },
+    {
+      "label": "Missing Barricades or Warning Signs",
+      "category": "UNSAFE_CONDITION",
+      "family": "BARRICADE_DEFICIT",
+      "roles": [
+        "BARRICADE_DEFICIT",
+        "BARRIER_FAILURE"
+      ],
+      "energies": [],
+      "base_severity": 4,
+      "barrier_failure": true,
+      "exposure_pathway": false
+    }
+  ],
+  "extracted_sample_reports_count": 26,
+  "extracted_sample_reports": [
+    {
+      "source_file": "backend/app/seed_data.py",
+      "report_id": "SEED-01",
+      "report_type": "NEAR_MISS",
+      "description": "High-pressure mud line pulsating violently at 280 bar; relief valve bypass tag was removed without authorization while crew operated on drill floor.",
+      "location": "Rig Alpha - Drill Floor",
+      "hazard": "High-Pressure Gas & Fluid Discharge",
+      "energy_source": "Pressurized Fluid / Hydraulic",
+      "exposure": "Direct worker line of fire exposure",
+      "barrier_failure": "Bypassed Pressure Relief Valve",
+      "sif_label": "YES",
+      "individual_risk_score": 82
+    },
+    {
+      "source_file": "backend/app/seed_data.py",
+      "report_id": "SEED-02",
+      "report_type": "UNSAFE_CONDITION",
+      "description": "Worker entered mud pit cellar without continuous atmospheric gas monitoring or standby watchman present.",
+      "location": "Rig Alpha - Cellar Pit",
+      "hazard": "Toxic / Flammable Gas Atmosphere",
+      "energy_source": "Chemical / Toxic Vapor",
+      "exposure": "Unmonitored confined space entry",
+      "barrier_failure": "Missing continuous gas detector & watchman",
+      "sif_label": "YES",
+      "individual_risk_score": 86
+    },
+    {
+      "source_file": "backend/app/seed_data.py",
+      "report_id": "SEED-03",
+      "report_type": "UNSAFE_ACT",
+      "description": "Derrickman observed climbing monkey board ladder 24m above rig floor with lanyard unhooked.",
+      "location": "Rig Alpha - Derrick Tower",
+      "hazard": "Fall from Height",
+      "energy_source": "Gravitational Energy",
+      "exposure": "Working at height without tie-off",
+      "barrier_failure": "Unhooked dual safety harness",
+      "sif_label": "YES",
+      "individual_risk_score": 84
+    },
+    {
+      "source_file": "backend/app/seed_data.py",
+      "report_id": "SEED-04",
+      "report_type": "UNSAFE_CONDITION",
+      "description": "Small rainwater puddle on walkway near tool house; no oil or trip hazards observed.",
+      "location": "Rig Alpha - Walkway",
+      "hazard": "Slip / Trip on Level Surface",
+      "energy_source": "Low Kinetic Energy",
+      "exposure": "Brief transit exposure",
+      "barrier_failure": "Textured rubber floor mat present",
+      "sif_label": "NO",
+      "individual_risk_score": 15
+    },
+    {
+      "source_file": "backend/app/seed_data.py",
+      "report_id": "SEED-05",
+      "report_type": "UNSAFE_CONDITION",
+      "description": "Electrician found touching terminal strip while 11kV pump motor switchgear was energized with defective lockout padlocks.",
+      "location": "Refinery Unit 2 - Substation 4",
+      "hazard": "Electrical Arc Flash & Contact",
+      "energy_source": "High Voltage Electrical (11kV)",
+      "exposure": "Direct live conductor exposure",
+      "barrier_failure": "Bypassed / Missing LOTO locks",
+      "sif_label": "YES",
+      "individual_risk_score": 88
+    },
+    {
+      "source_file": "backend/app/seed_data.py",
+      "report_id": "SEED-06",
+      "report_type": "NEAR_MISS",
+      "description": "Overhead gantry crane swung 8-ton heat exchanger bundle directly above two pipefitters working on the platform below.",
+      "location": "Refinery Unit 2 - Crude Distillation",
+      "hazard": "Suspended Load & Rigging Drop",
+      "energy_source": "Suspended Gravitational Mass (8 Tons)",
+      "exposure": "Workers inside drop zone line-of-fire",
+      "barrier_failure": "Missing exclusion zone barricade",
+      "sif_label": "YES",
+      "individual_risk_score": 84
+    },
+    {
+      "source_file": "backend/app/seed_data.py",
+      "report_id": "SEED-07",
+      "report_type": "UNSAFE_CONDITION",
+      "description": "Minor insulation tear on steam line outer cladding; surface temperature 38C.",
+      "location": "Refinery Unit 2 - Utility Yard",
+      "hazard": "Thermal Heat Contact",
+      "energy_source": "Low Thermal Energy",
+      "exposure": "Intermittent pedestrian walkway",
+      "barrier_failure": "Outer aluminum sheeting intact",
+      "sif_label": "NO",
+      "individual_risk_score": 20
+    },
+    {
+      "source_file": "backend/app/seed_data.py",
+      "report_id": "SEED-08",
+      "report_type": "NEAR_MISS",
+      "description": "Main trunkline gas pipeline block valve station flange whistling with high-pressure natural gas leak at 65 bar near vehicular crossing.",
+      "location": "Trunkline KP-45",
+      "hazard": "Pressurized Flammable Gas Release",
+      "energy_source": "65 Bar Pressurized Methane Gas",
+      "exposure": "Vehicle roadway ignition source proximity",
+      "barrier_failure": "Emergency Shutdown Valve unactuated",
+      "sif_label": "YES",
+      "individual_risk_score": 85
+    },
+    {
+      "source_file": "backend/app/seed_data.py",
+      "report_id": "SEED-09",
+      "report_type": "UNSAFE_CONDITION",
+      "description": "Excavation crew dug 2.8m deep pipe inspection trench with vertical un-shored earth walls during active monsoon showers.",
+      "location": "Pipeline Sector North",
+      "hazard": "Trench Cave-In / Engulfment",
+      "energy_source": "Soil Structural Instability",
+      "exposure": "2 Workers inside trench bottom",
+      "barrier_failure": "No trench box or shoring shields",
+      "sif_label": "YES",
+      "individual_risk_score": 80
+    },
+    {
+      "source_file": "backend/app/seed_data.py",
+      "report_id": "SEED-10",
+      "report_type": "NEAR_MISS",
+      "description": "Crude storage tank floating roof seal failed during filling operation; heavy hydrocarbon vapors detected at 60% LEL around tank rim stairway.",
+      "location": "Terminal Tank Farm",
+      "hazard": "Vapor Cloud Explosion / Fire Blast",
+      "energy_source": "Hydrocarbon Vapor Atmosphere (60% LEL)",
+      "exposure": "Workers conducting gauging on roof stairway",
+      "barrier_failure": "Foam pourer system on standby",
+      "sif_label": "YES",
+      "individual_risk_score": 90
+    },
+    {
+      "source_file": "backend/app/seed_data.py",
+      "report_id": "SEED-11",
+      "report_type": "UNSAFE_CONDITION",
+      "description": "Secondary containment bund drain valve found wedged open with wooden stick allowing potential unmonitored chemical runoff.",
+      "location": "Terminal Hazmat Yard",
+      "hazard": "Chemical Spill / Loss of Containment",
+      "energy_source": "Chemical Runoff",
+      "exposure": "Environmental perimeter drainage",
+      "barrier_failure": "Compromised Bund Isolation Valve",
+      "sif_label": "NO",
+      "individual_risk_score": 38
+    },
+    {
+      "source_file": "backend/seed_today_5_reports.py",
+      "report_id": "REP-ID001-0001",
+      "report_type": "NEAR_MISS",
+      "description": "During crane hoisting operation at Rig 04 Derrick Floor, a 4-inch heavy steel drilling flange slipped from the rigging sling at a height of 18 meters and fell 2 meters away from two roughnecks positioning casing pipe. No exclusion zone barricade was established around the drop zone.",
+      "location": "Drilling Rig 04 \u2013 Derrick Floor Area",
+      "hazard": "Suspended Load & Dropped Object Hazard (Gravity / High Energy)",
+      "energy_source": "Gravity (High elevation potential energy / falling mass)",
+      "exposure": "Direct personnel exposure",
+      "barrier_failure": "BARRIER_FAILED",
+      "sif_label": "YES",
+      "individual_risk_score": null
+    },
+    {
+      "source_file": "backend/seed_today_5_reports.py",
+      "report_id": "REP-ID001-0002",
+      "report_type": "UNSAFE_ACT",
+      "description": "Maintenance technician observed entering high-voltage 11kV electrical substation switchgear room to perform circuit breaker inspection without conducting Lock-Out/Tag-Out (LOTO) energy isolation or verifying zero-energy state with a calibrated voltage detector.",
+      "location": "Central Processing Facility \u2013 Main Substation A",
+      "hazard": "Electrical Arc Flash & Shock Hazard (Electrical Energy)",
+      "energy_source": "Electrical Energy (Live high-voltage circuit / arc flash potential)",
+      "exposure": "Direct personnel exposure",
+      "barrier_failure": "BARRIER_MISSING",
+      "sif_label": "YES",
+      "individual_risk_score": null
+    },
+    {
+      "source_file": "backend/seed_today_5_reports.py",
+      "report_id": "REP-ID001-0003",
+      "report_type": "UNSAFE_CONDITION",
+      "description": "Missing grating section (approx 1.5m x 0.8m) on high elevation walkway (Level 3 process platform) above hydrocarbon separation vessel. Open void was left completely unbarricaded and without caution signage.",
+      "location": "Hydrocarbon Separation Unit \u2013 Level 3 Walkway",
+      "hazard": "Working at Heights & Open Void Fall Hazard (Gravity)",
+      "energy_source": "Gravity / Fall from Height (> 6 meters elevation)",
+      "exposure": "Direct personnel exposure",
+      "barrier_failure": "BARRIER_MISSING",
+      "sif_label": "YES",
+      "individual_risk_score": null
+    },
+    {
+      "source_file": "backend/seed_today_5_reports.py",
+      "report_id": "REP-ID001-0004",
+      "report_type": "UNSAFE_CONDITION",
+      "description": "Slow acid drum flange drip with minor seal corrosion inside secondary chemical containment bay. Acid absorbent pads deployed and drum valve closed. Containment bund 100% intact.",
+      "location": "Chemical Storage & Handling Bay 2",
+      "hazard": "Chemical Containment Drip (Low Energy)",
+      "energy_source": "Chemical (Contained / Low Volume Drip)",
+      "exposure": "Minimal",
+      "barrier_failure": "BARRIER_EFFECTIVE",
+      "sif_label": "NO",
+      "individual_risk_score": null
+    },
+    {
+      "source_file": "backend/seed_today_5_reports.py",
+      "report_id": "REP-ID001-0005",
+      "report_type": "UNSAFE_ACT",
+      "description": "Heavy forklift operator observed reversing at speed through warehouse receiving corridor without sounding horn or using pedestrian spotter at the blind corner intersection.",
+      "location": "Central Warehouse \u2013 Receiving Corridor",
+      "hazard": "Mobile Equipment & Vehicle-Pedestrian Interaction (Kinetic Energy)",
+      "energy_source": "Kinetic Energy (Heavy moving industrial vehicle)",
+      "exposure": "Direct personnel exposure",
+      "barrier_failure": "BARRIER_BYPASSED",
+      "sif_label": "YES",
+      "individual_risk_score": null
+    },
+    {
+      "source_file": "frontend/src/components/platform/AIAnalysisView.jsx (AVAILABLE_UPLOADED_REPORTS)",
+      "report_id": "OIL-BATCH-01",
+      "report_type": "NEAR_MISS",
+      "description": "High-pressure gas pipeline flange developed severe leakage. Gas alarm at 65% LEL near switch.",
+      "location": "Unit 1",
+      "hazard": "Main Pipeline High-Pressure Gas Leakage",
+      "energy_source": null,
+      "exposure": null,
+      "barrier_failure": null,
+      "sif_label": null,
+      "individual_risk_score": null
+    },
+    {
+      "source_file": "frontend/src/components/platform/AIAnalysisView.jsx (AVAILABLE_UPLOADED_REPORTS)",
+      "report_id": "OIL-BATCH-02",
+      "report_type": "NEAR_MISS",
+      "description": "Electrical fire erupted in distribution board due to overloaded breaker with open flames visible.",
+      "location": "Unit 2",
+      "hazard": "Electrical Switchboard Fire and Smoke Outbreak",
+      "energy_source": null,
+      "exposure": null,
+      "barrier_failure": null,
+      "sif_label": null,
+      "individual_risk_score": null
+    },
+    {
+      "source_file": "frontend/src/components/platform/AIAnalysisView.jsx (AVAILABLE_UPLOADED_REPORTS)",
+      "report_id": "OIL-BATCH-03",
+      "report_type": "UNSAFE_CONDITION",
+      "description": "Pressurized LPG cylinder valve found leaking flammable propane gas inside storage shed.",
+      "location": "Unit 3",
+      "hazard": "Storage Shed LPG Gas Cylinder Valve Leakage",
+      "energy_source": null,
+      "exposure": null,
+      "barrier_failure": null,
+      "sif_label": null,
+      "individual_risk_score": null
+    },
+    {
+      "source_file": "frontend/src/components/platform/AIAnalysisView.jsx (AVAILABLE_UPLOADED_REPORTS)",
+      "report_id": "OIL-BATCH-04",
+      "report_type": "UNSAFE_ACT",
+      "description": "Welding sparks near solvent drum ignited oily rags on the floor causing an immediate flash fire.",
+      "location": "Unit 4",
+      "hazard": "Hot Work Welding Sparks Floor Flash Fire",
+      "energy_source": null,
+      "exposure": null,
+      "barrier_failure": null,
+      "sif_label": null,
+      "individual_risk_score": null
+    },
+    {
+      "source_file": "frontend/src/components/platform/AIAnalysisView.jsx (BASELINE_TOTAL_REPORTS)",
+      "report_id": "REP-ID001-0001",
+      "report_type": "Near Miss",
+      "description": "High-pressure natural gas pipeline flange suffered gasket blowout, releasing massive gas cloud across the compressor bay. Gas detector alarm triggered at 70% LEL in vicinity of unclassified electrical lights.",
+      "location": "Unit 1",
+      "risk_level": "Critical",
+      "sif_label": "YES",
+      "individual_risk_score": 95,
+      "hazard": "Flammable Natural Gas Leakage & Vapor Cloud Explosion Hazard",
+      "energy_source": "High-Pressure Combustible Gas (60 bar)",
+      "barrier_failure": "PRIMARY GASKET SEAL FAILED"
+    },
+    {
+      "source_file": "frontend/src/components/platform/AIAnalysisView.jsx (BASELINE_TOTAL_REPORTS)",
+      "report_id": "REP-ID001-0002",
+      "report_type": "Near Miss",
+      "description": "Electrical fire erupted inside the 415V power distribution panel due to loose cable lug overheating. Flames reached 1.5 meters high with thick toxic smoke spreading into the control room.",
+      "location": "Unit 2",
+      "risk_level": "Critical",
+      "sif_label": "YES",
+      "individual_risk_score": 92,
+      "hazard": "Electrical Panel Fire Outbreak & Toxic Smoke Exposure",
+      "energy_source": "Thermal & Electrical Energy (415V Arc Plasma)",
+      "barrier_failure": "ELECTRICAL FIRE BARRIER BREACHED"
+    },
+    {
+      "source_file": "frontend/src/components/platform/AIAnalysisView.jsx (BASELINE_TOTAL_REPORTS)",
+      "report_id": "REP-ID001-0003",
+      "report_type": "Unsafe Condition",
+      "description": "Heavy propane gas leak detected around the bottom discharge flange of LPG Bulk Storage Tank 03. Flammable gas vapor pooled in low-lying ground trench near vehicle roadway without safety barricades.",
+      "location": "Unit 3",
+      "risk_level": "Critical",
+      "sif_label": "YES",
+      "individual_risk_score": 89,
+      "hazard": "Flammable LPG Gas Leakage & Low-Lying Vapor Cloud",
+      "energy_source": "Pressurized Liquid Petroleum Gas (18 bar)",
+      "barrier_failure": "TANK BOTTOM FLANGE GASKET DAMAGED"
+    },
+    {
+      "source_file": "frontend/src/components/platform/AIAnalysisView.jsx (BASELINE_TOTAL_REPORTS)",
+      "report_id": "REP-ID001-0004",
+      "report_type": "Unsafe Act",
+      "description": "Welder operated cutting torch directly above open degreaser solvent tub. Falling molten slag sparks ignited cleaning solvent, causing an instant 2-meter floor fire. No fire extinguisher or fire blanket was at the work post.",
+      "location": "Unit 4",
+      "risk_level": "Critical",
+      "sif_label": "YES",
+      "individual_risk_score": 86,
+      "hazard": "Hot Work Welding Sparks Igniting Flammable Liquid Fire",
+      "energy_source": "Thermal Molten Slag & Chemical Solvent Flame",
+      "barrier_failure": "FIRE BLANKET & HOT WORK CONTROLS OMITTED"
+    },
+    {
+      "source_file": "frontend/src/components/platform/AIAnalysisView.jsx (BASELINE_TOTAL_REPORTS)",
+      "report_id": "REP-ID001-0005",
+      "report_type": "Unsafe Condition",
+      "description": "Faint gas odor detected near kitchen commercial stove burner valve. Soap bubble test showed slow micro-seep on rubber hose clamp. Non-SIF low-pressure localized odor; kitchen exhaust was running.",
+      "location": "Unit 1",
+      "risk_level": "Low",
+      "sif_label": "NO",
+      "individual_risk_score": 28,
+      "hazard": "Minor Low-Pressure Cooking Gas Valve Seep",
+      "energy_source": "Low-Pressure Fuel Gas (< 0.5 bar)",
+      "barrier_failure": "PRIMARY VALVE SEAL AGED"
+    },
+    {
+      "source_file": "frontend/src/components/platform/AIAnalysisView.jsx (BASELINE_TOTAL_REPORTS)",
+      "report_id": "REP-ID001-0006",
+      "report_type": "Near Miss",
+      "description": "Smoldering paper cup and cigarette butt found smoking inside metal trash bin outside office doorway. Extinguished immediately with a cup of water. Isolated minor housekeeping incident with zero flame spread.",
+      "location": "Unit 2",
+      "risk_level": "Low",
+      "sif_label": "NO",
+      "individual_risk_score": 19,
+      "hazard": "Smoldering Paper Waste in Metal Bin",
+      "energy_source": "Low Thermal Ember",
+      "barrier_failure": "METAL ENCLOSURE CONTAINED EMBERS"
+    }
+  ]
+}

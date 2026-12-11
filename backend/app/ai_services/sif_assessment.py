@@ -430,18 +430,24 @@ def map_likelihood_to_score(likelihood: float) -> float:
     return ANCHOR_POINTS[-1][1]
 
 
+def classify_risk_level(score: int) -> str:
+    """
+    Unified SafetyAI risk classification:
+    - 0-49:   LOW
+    - 50-80:  MEDIUM
+    - 81-100: HIGH
+    """
+    s = int(round(score)) if score is not None else 0
+    if s > 80:
+        return "HIGH"
+    if s >= 50:
+        return "MEDIUM"
+    return "LOW"
+
+
 def get_risk_tier(score: int) -> str:
-    """Returns standard industrial safety tier label."""
-    if score >= 81:
-        return "Critical"
-    elif score >= 61:
-        return "Very High"
-    elif score >= 41:
-        return "High"
-    elif score >= 21:
-        return "Moderate"
-    else:
-        return "Low"
+    """Returns unified industrial safety tier label ('Low', 'Medium', or 'High')."""
+    return classify_risk_level(score).title()
 
 
 # Explicit, Named Safety-Critical Floor Overrides
@@ -588,6 +594,25 @@ def compute_gated_monotonic_risk_score(
 
     final_score = int(round(max(continuous_score, float(override_floor))))
     final_score = max(0, min(100, final_score))
+
+    interaction_res: Dict[str, Any] = {"interaction_detected": False}
+    if ex_u > 0.01 and b_fail > 0.01:
+        try:
+            from .multi_hazard_engine import evaluate_intra_report_multi_hazard
+            interaction_res = evaluate_intra_report_multi_hazard(
+                text=text,
+                all_hazards=all_hazards,
+                energy_source=energy_source,
+                all_energy_sources=all_energy_sources,
+                exposure=exposure,
+                barrier_status=barrier_status,
+                base_score=final_score,
+            )
+            if interaction_res.get("interaction_detected"):
+                final_score = max(final_score, int(interaction_res["escalated_score"]))
+        except Exception as exc:
+            logger.debug(f"Intra-report multi-hazard evaluation skipped: {exc}")
+
     risk_tier = get_risk_tier(final_score)
 
     # Plain-language driver explanation
@@ -609,6 +634,8 @@ def compute_gated_monotonic_risk_score(
 
     if primary_override:
         drivers.append(f"safety-critical override: '{primary_override}'")
+    if interaction_res.get("interaction_detected"):
+        drivers.append(f"multi-hazard interaction: '{interaction_res.get('interaction_name')}'")
 
     if drivers:
         explanation = f"{risk_tier} SIF potential ({final_score}/100) driven by " + ", ".join(drivers) + "."
@@ -629,6 +656,10 @@ def compute_gated_monotonic_risk_score(
         "risk_tier": risk_tier,
         "override_rule_applied": primary_override,
         "triggered_override_rules": triggered_overrides,
+        "interaction_detected": bool(interaction_res.get("interaction_detected")),
+        "interaction_name": interaction_res.get("interaction_name"),
+        "multi_hazard_ml_class": interaction_res.get("ml_predicted_class"),
+        "multi_hazard_ml_model": interaction_res.get("ml_model_path"),
         "main_drivers_explanation": explanation,
         "scoring_model": "gated_monotonic_v1"
     }
@@ -853,7 +884,9 @@ def assess_sif_precursor(
     has_equip_co_factor = any(k in t_low for k in ["equipment failure", "machine", "mechanical failure", "malfunction", "breakdown", "defect"])
 
     # Consequence summary: explicitly captures high-energy combinations and compound co-factors
-    if any(k in t_low for k in ["high pressure", "high-pressure", "pressurized", "hydraulic"]) and any(k in t_low for k in ["line of fire", "line-of-fire", "in the line of fire", "loto", "lockout"]):
+    if score_breakdown.get("interaction_detected"):
+        potential_consequence = f"High-risk compound exposure ({score_breakdown.get('interaction_name')}): potential vapor ignition, flash fire, explosion, or severe SIF escalation."
+    elif any(k in t_low for k in ["high pressure", "high-pressure", "pressurized", "hydraulic"]) and any(k in t_low for k in ["line of fire", "line-of-fire", "in the line of fire", "loto", "lockout"]):
         potential_consequence = "High probability of fatal line-of-fire projectile impact, high-pressure fluid injection, or sudden dynamic energy release."
     elif any(k in t_low for k in ["confined space", "tank entry", "vessel entry"]):
         potential_consequence = "High probability of fatal atmospheric asphyxiation, toxic gas inhalation, or engulfment in enclosed space."
@@ -877,7 +910,10 @@ def assess_sif_precursor(
     elif has_high_energy_source and any(k in e_low or k in t_low for k in ["chemical"]):
         potential_consequence = "Potential hazardous chemical contamination or chemical burns."
     elif has_high_energy_source and any(k in e_low or k in t_low for k in ["thermal", "fire"]):
-        potential_consequence = "Potential severe thermal burns or flash fire injuries from extreme heat exposure."
+        if score_breakdown.get("interaction_detected"):
+            potential_consequence = f"High-risk compound exposure ({score_breakdown.get('interaction_name')}): potential vapor ignition, flash fire, or explosion."
+        else:
+            potential_consequence = "Potential severe thermal burns or flash fire injuries from extreme heat exposure."
     elif has_high_energy_source and any(k in e_low or k in t_low for k in ["kinetic"]):
         potential_consequence = "Potential heavy impact trauma, crushing injury, or caught-between machinery trauma."
     elif has_high_energy_source:

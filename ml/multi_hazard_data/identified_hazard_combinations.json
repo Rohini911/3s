@@ -1,0 +1,9 @@
+{
+  "total_combinations": 604,
+  "level_distribution": {
+    "HIGH": 464,
+    "NEEDS_HUMAN_REVIEW": 90,
+    "LOW": 41,
+    "CRITICAL": 9
+  }
+}

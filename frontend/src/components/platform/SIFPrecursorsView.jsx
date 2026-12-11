@@ -726,7 +726,7 @@ export default function SIFPrecursorsView({ onNavigate }) {
 
                     {/* Risk Score */}
                     <span className={`px-2.5 py-0.5 rounded-md text-[11px] font-mono font-bold ${
-                      p.risk_score >= 80 
+                      p.risk_score > 80 
                         ? 'bg-rose-100 text-rose-800' 
                         : p.risk_score >= 60 
                         ? 'bg-amber-100 text-amber-800' 
@@ -770,7 +770,7 @@ export default function SIFPrecursorsView({ onNavigate }) {
                       energy_source: p.category,
                       sif_precursor_assessment: p.isSIF ? 'YES' : 'NO',
                       isSIF: Boolean(p.isSIF),
-                      risk_level: p.risk_score >= 80 ? 'Critical' : 'High',
+                      risk_level: p.risk_score > 80 ? 'High' : p.risk_score >= 50 ? 'Medium' : 'Low',
                       location: p.unit || 'Operating Unit',
                       report_type: 'SIF Precursor Record',
                       report_date: p.detection_date || '2026-09-08'
@@ -948,8 +948,8 @@ export default function SIFPrecursorsView({ onNavigate }) {
                     Risk Score (0 - 100)
                   </label>
                   <span className={`text-base font-black font-mono px-3 py-0.5 rounded-lg ${
-                    editForm.risk_score >= 80 ? 'bg-rose-100 text-rose-800' :
-                    editForm.risk_score >= 60 ? 'bg-amber-100 text-amber-800' :
+                    editForm.risk_score > 80 ? 'bg-rose-100 text-rose-800' :
+                    editForm.risk_score >= 50 ? 'bg-amber-100 text-amber-800' :
                     'bg-emerald-100 text-emerald-800'
                   }`}>
                     {editForm.risk_score}/100

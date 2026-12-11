@@ -24,6 +24,7 @@ from ..models.safety_report import SafetyReport
 from ..models.ai_analysis import AIAnalysis
 from ..models.weak_signal import WeakSignal
 from ..ai_services.similarity_service import compute_similarity
+from ..ai_services.sif_assessment import get_risk_tier
 
 
 # ==============================================================================
@@ -409,7 +410,7 @@ def detect_and_update_weak_signals(
 
     all_related_ids = [r.id for r in matching_report_models] + [current_report.id]
     base_risk_score = 82 if recurrence_count == 2 else min(96, 82 + (recurrence_count - 2) * 5)
-    risk_level = "High" if base_risk_score >= 90 else "Medium"
+    risk_level = get_risk_tier(base_risk_score)
 
     if existing_signal:
         # UPDATE existing weak signal (prevent duplicate WS-001, WS-002)

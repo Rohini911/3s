@@ -1,0 +1,33 @@
+{
+  "model_version": "2.0.0",
+  "trained_at_utc": "2026-12-11T15:36:43.159587+00:00",
+  "dataset_path": "ml/multi_hazard_data/clean_combination_training_dataset.csv",
+  "split_strategy": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42) grouped by canonical hazard signature",
+  "split_sizes": {
+    "train": 307,
+    "validation": 102,
+    "test": 102
+  },
+  "class_labels": [
+    "LOW",
+    "MEDIUM",
+    "HIGH",
+    "CRITICAL"
+  ],
+  "feature_names": [
+    "energy_diversity",
+    "family_diversity",
+    "has_fuel_ignition",
+    "has_energy_exposure",
+    "has_energy_barrier",
+    "has_egress_fire",
+    "barrier_fail_count",
+    "exposure_count",
+    "mean_ml_prob",
+    "max_indiv_norm",
+    "mean_indiv_norm",
+    "group_size"
+  ],
+  "selected_model": "gradient_boosting",
+  "reproduce_command": "python ml/scripts/train_multi_hazard_v2.py"
+}

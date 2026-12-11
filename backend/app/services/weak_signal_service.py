@@ -2,13 +2,40 @@ from typing import List, Dict, Any, Optional
 from datetime import datetime, date, timedelta
 from sqlalchemy.orm import Session
 from ..models.weak_signal import WeakSignal, WeakSignalReview
+from ..models.safety_report import SafetyReport
 from ..ai_services.signal_correlation import (
     evaluate_report_pair_or_group
 )
+from ..ai_services.multi_hazard_engine import discover_multi_hazard_combinations
+from ..ai_services.sif_assessment import classify_risk_level
 
 def evaluate_custom_reports_correlation(reports: List[Dict[str, Any]]) -> Dict[str, Any]:
     """Directly evaluates whether a set of reports interact to form a compound weak signal / precursor."""
-    return evaluate_report_pair_or_group(reports)
+    res = evaluate_report_pair_or_group(reports)
+    if res.get("cluster_detected"):
+        return res
+    dynamic = discover_multi_hazard_combinations(reports, window_hours=24, require_different_users=False)
+    if dynamic:
+        top = dynamic[0]
+        return {
+            "cluster_detected": True,
+            "signals": [
+                {
+                    "report_id": r["report_id"],
+                    "description": r["main_hazard"],
+                    "location": r["unit"],
+                    "assigned_role": [r["main_hazard"]],
+                }
+                for r in top["related_reports"]
+            ],
+            "relationship": top["combined_hazard_name"],
+            "potential_consequence": top["interaction_mechanism"],
+            "combined_risk": top["combined_risk_level"],
+            "correlation_score": top["combined_risk_score"],
+            "reason": f"{top['interaction_mechanism']} across {len(top['related_reports'])} reports in {top['unit']}.",
+            "recommended_action": "Isolate energy sources, restore safety barriers, and verify unit safety before resuming work.",
+        }
+    return res
 
 def get_weak_signals_for_organization(db: Session, org_id: str) -> Dict[str, Any]:
     """
@@ -93,12 +120,12 @@ def get_weak_signals_for_organization(db: Session, org_id: str) -> Dict[str, Any
             if review_map[sid].reviewer_notes:
                 sig["reviewer_notes"] = review_map[sid].reviewer_notes
 
-    # 5. Compute summary KPIs
+    # 5. Compute summary KPIs using unified thresholds (0-49 LOW, 50-80 MEDIUM, 81-100 HIGH)
     total_active = len(correlated)
-    high_risk = sum(1 for s in correlated if s.get("risk_level") == "High" or (s.get("risk_score") or 0) >= 90)
-    med_risk = sum(1 for s in correlated if s.get("risk_level") == "Medium" and (s.get("risk_score") or 0) < 90)
-    low_risk = sum(1 for s in correlated if s.get("risk_level") == "Low")
-    escalating = sum(1 for s in correlated if (s.get("risk_score") or 0) >= 80)
+    high_risk = sum(1 for s in correlated if classify_risk_level(s.get("risk_score") or 0) == "HIGH")
+    med_risk = sum(1 for s in correlated if classify_risk_level(s.get("risk_score") or 0) == "MEDIUM")
+    low_risk = sum(1 for s in correlated if classify_risk_level(s.get("risk_score") or 0) == "LOW")
+    escalating = sum(1 for s in correlated if (s.get("risk_score") or 0) > 80)
     avg_conf = round(sum(s.get("risk_score", 0) for s in correlated) / total_active, 1) if total_active > 0 else 0.0
 
     summary = {
@@ -207,10 +234,35 @@ def get_weak_signals_for_organization(db: Session, org_id: str) -> Dict[str, Any
 
     summary["total_clusters"] = len(emerging_clusters)
 
+    # 7. Dynamically discover Multi-Hazard Combined Signals across organization reports (different users, same unit, <= 24h)
+    org_reports = db.query(SafetyReport).filter(SafetyReport.organization_id == org_id).order_by(SafetyReport.created_at.desc()).all()
+    report_dicts: List[Dict[str, Any]] = []
+    for rep in org_reports:
+        analysis = rep.ai_analysis
+        report_dicts.append({
+            "id": rep.id,
+            "report_reference": rep.report_reference,
+            "user_id": rep.user_id,
+            "report_type": rep.report_type,
+            "description": rep.description,
+            "additional_context": rep.additional_context,
+            "location": rep.location,
+            "report_date": rep.report_date,
+            "created_at": rep.created_at,
+            "identified_hazard": analysis.identified_hazard if analysis else None,
+        })
+
+    combined_signals = discover_multi_hazard_combinations(
+        report_dicts,
+        window_hours=24,
+        require_different_users=True,
+    )
+
     return {
         "summary": summary,
         "weak_signals": correlated,
-        "emerging_clusters": emerging_clusters
+        "emerging_clusters": emerging_clusters,
+        "combined_signals": combined_signals,
     }
 
 def get_weak_signal_by_id(db: Session, org_id: str, signal_id: str) -> Optional[Dict[str, Any]]:

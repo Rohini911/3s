@@ -289,7 +289,7 @@ export default function DashboardView({ onNavigate }) {
           description: r.identified_hazard || r.description
         };
       }
-      const isSIF = r.sif_precursor_assessment === 'YES' || r.risk_level === 'Critical' || (r.ai_score && r.ai_score >= 80);
+      const isSIF = r.sif_precursor_assessment === 'YES' || r.risk_level === 'Critical' || (r.ai_score && r.ai_score > 80);
       if (isSIF) {
         catMap[fullCat].sifHigh += 1;
       } else {
@@ -311,7 +311,7 @@ export default function DashboardView({ onNavigate }) {
   const classificationDistributionData = React.useMemo(() => {
     const reports = activeReports;
     const total = reports.length || 1;
-    const sifCount = reports.filter(r => r.sif_precursor_assessment === 'YES' || r.risk_level === 'Critical' || (r.ai_score && r.ai_score >= 80)).length;
+    const sifCount = reports.filter(r => r.sif_precursor_assessment === 'YES' || r.risk_level === 'Critical' || (r.ai_score && r.ai_score > 80)).length;
     const nearMissCount = reports.filter(r => (r.report_type || '').toLowerCase().includes('near miss')).length;
     const nonSifCount = Math.max(0, reports.length - sifCount);
 
@@ -345,7 +345,7 @@ export default function DashboardView({ onNavigate }) {
     const reports = activeReports;
     return reports.map((r, idx) => {
       const fullCat = categorizeHazard(r.identified_hazard || r.description);
-      const isSIF = r.sif_precursor_assessment === 'YES' || r.risk_level === 'Critical' || (r.ai_score && r.ai_score >= 80);
+      const isSIF = r.sif_precursor_assessment === 'YES' || r.risk_level === 'Critical' || (r.ai_score && r.ai_score > 80);
       const isNearMiss = (r.report_type || '').toLowerCase().includes('near miss');
       return {
         id: r.report_reference || `REP-ID001-${String(idx + 1).padStart(4, '0')}`,

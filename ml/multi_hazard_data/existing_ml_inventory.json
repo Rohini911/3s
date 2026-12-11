@@ -1,0 +1,220 @@
+{
+  "generated_at_utc": "2026-12-11T15:23:47.485799+00:00",
+  "datasets": [
+    {
+      "path": "ml/data/sif_dataset.csv",
+      "rows": 15000,
+      "columns": [
+        "report_id",
+        "report_type",
+        "date",
+        "location",
+        "activity",
+        "barrier_failure",
+        "observed_severity",
+        "report_text",
+        "sif_potential",
+        "life_saving_rule",
+        "data_source"
+      ],
+      "size_bytes": 4963957
+    },
+    {
+      "path": "ml/data/sif_dataset_v2.csv",
+      "rows": 15000,
+      "columns": [
+        "report_id",
+        "report_type",
+        "date",
+        "location",
+        "activity",
+        "barrier_failure",
+        "observed_severity",
+        "report_text",
+        "sif_potential",
+        "life_saving_rule",
+        "data_source"
+      ],
+      "size_bytes": 7011138
+    },
+    {
+      "path": "training_data/processed/common_training_sample.csv",
+      "rows": 720,
+      "columns": [
+        "record_id",
+        "source",
+        "source_record_id",
+        "event_date",
+        "industry",
+        "report_type",
+        "event_type",
+        "description",
+        "what_went_wrong",
+        "corrective_action",
+        "cause",
+        "causal_factors",
+        "hazard",
+        "activity",
+        "location",
+        "equipment",
+        "worker_involvement",
+        "worker_exposure",
+        "injury_type",
+        "severity",
+        "hospitalization",
+        "amputation",
+        "loss_of_eye",
+        "fatality",
+        "high_potential",
+        "energy_vector",
+        "barrier_status",
+        "barrier_failure",
+        "life_saving_rule",
+        "sif_label",
+        "sif_label_source",
+        "data_quality",
+        "provenance"
+      ],
+      "size_bytes": 511069
+    }
+  ],
+  "models": [
+    {
+      "path": "ml/models/iogp_lsr_model.joblib",
+      "size_bytes": 408780,
+      "live_in_backend": false
+    },
+    {
+      "path": "ml/models/multi_hazard_interaction_model.joblib",
+      "size_bytes": 473401,
+      "live_in_backend": false
+    },
+    {
+      "path": "ml/models/sif_text_model.joblib",
+      "size_bytes": 57828,
+      "live_in_backend": false
+    },
+    {
+      "path": "ml/models/sif_v2_structured_logistic_regression.joblib",
+      "size_bytes": 5777,
+      "live_in_backend": false
+    },
+    {
+      "path": "ml/models/sif_v2_text_tfidf_logistic_regression.joblib",
+      "size_bytes": 155300,
+      "live_in_backend": true
+    },
+    {
+      "path": "models/hazard_classifier.joblib",
+      "size_bytes": 321303,
+      "live_in_backend": false
+    },
+    {
+      "path": "models/multi_hazard/multi_hazard_interaction_model.joblib",
+      "size_bytes": 473401,
+      "live_in_backend": true
+    },
+    {
+      "path": "models/sif_classifier/model.joblib",
+      "size_bytes": 25327,
+      "live_in_backend": false
+    },
+    {
+      "path": "models/sif_classifier/pipeline.joblib",
+      "size_bytes": 155300,
+      "live_in_backend": true
+    },
+    {
+      "path": "models/sif_classifier/vectorizer.joblib",
+      "size_bytes": 130078,
+      "live_in_backend": false
+    },
+    {
+      "path": "models/tfidf_vectorizer.joblib",
+      "size_bytes": 202796,
+      "live_in_backend": false
+    },
+    {
+      "path": "training_data/models/hazard_classifier.joblib",
+      "size_bytes": 321303,
+      "live_in_backend": false
+    },
+    {
+      "path": "training_data/models/tfidf_vectorizer.joblib",
+      "size_bytes": 202796,
+      "live_in_backend": false
+    }
+  ],
+  "evaluation_reports": [
+    {
+      "path": "models/sif_classifier/metrics.json",
+      "content_summary_keys": [
+        "name",
+        "accuracy",
+        "precision_macro",
+        "recall_macro",
+        "f1_macro",
+        "precision_weighted",
+        "recall_weighted",
+        "f1_weighted",
+        "sif_precision",
+        "sif_recall",
+        "sif_f1",
+        "confusion_matrix",
+        "confusion_matrix_labels",
+        "roc_auc",
+        "pr_auc",
+        "classification_report"
+      ]
+    },
+    {
+      "path": "ml/results/training_results.json",
+      "content_summary_keys": [
+        "metadata",
+        "all_model_evaluations",
+        "split_information",
+        "xai_feature_weights"
+      ]
+    },
+    {
+      "path": "training_data/models/evaluation_report.json",
+      "content_summary_keys": [
+        "supervised_sif_feasibility",
+        "trained_nlp_model",
+        "classes",
+        "class_distribution_test",
+        "accuracy",
+        "macro_avg",
+        "weighted_avg",
+        "confusion_matrix"
+      ]
+    },
+    {
+      "path": "ml/results/multi_hazard_model_results.json",
+      "content_summary_keys": [
+        "trained_at_utc",
+        "source_dataset",
+        "reused_base_model",
+        "feature_names",
+        "dataset_stats",
+        "selected_model",
+        "models",
+        "limitation"
+      ]
+    }
+  ],
+  "training_scripts": [
+    "ml/scripts/analyze_features.py",
+    "ml/scripts/analyze_v2_dataset.py",
+    "ml/scripts/extract_and_inventory.py",
+    "ml/scripts/generate_safety_relevance_dataset.py",
+    "ml/scripts/inspect_text_features.py",
+    "ml/scripts/train_iogp_lsr_model.py",
+    "ml/scripts/train_multi_hazard_model.py",
+    "ml/scripts/train_sif_model.py",
+    "ml/scripts/train_sif_text_model.py",
+    "ml/scripts/train_v2_sif_models.py",
+    "training_data/scripts/preprocess_historical.py",
+    "training_data/scripts/train_and_evaluate.py"
+  ]
+}

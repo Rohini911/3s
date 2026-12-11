@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import L from 'leaflet';
+import { classifyRiskLevel } from '../../../utils/riskClassification';
 import 'leaflet/dist/leaflet.css';
 import { 
   MapPin, 
@@ -34,19 +35,20 @@ export default function IncidentPostAnalysisMap({
   const locationName = incidentLocation?.name || 'Unit 1';
   const locationAddress = incidentLocation?.address || incidentLocation?.name || 'Unit 1';
 
-  // Determine risk presentation rules:
-  // Risk Score < 33 -> Green (Low Risk)
-  // Risk Score 33-66 -> Blue (Medium Risk)
-  // Risk Score > 66 -> Red (High Risk)
+  // Unified risk presentation rules:
+  // 0-49   -> LOW RISK (Green)
+  // 50-80  -> MEDIUM RISK (Amber/Blue)
+  // 81-100 -> HIGH RISK (Red)
+  const riskTier = classifyRiskLevel(riskScore);
   let markerColorClass = 'text-emerald-700 bg-emerald-100 border-emerald-300';
   let badgeText = 'LOW RISK';
   let hexColor = '#10B981';
 
-  if (riskScore > 66) {
+  if (riskTier === 'HIGH') {
     markerColorClass = 'text-rose-700 bg-rose-100 border-rose-300';
     badgeText = 'HIGH RISK';
     hexColor = '#EF4444';
-  } else if (riskScore >= 33) {
+  } else if (riskTier === 'MEDIUM') {
     markerColorClass = 'text-blue-700 bg-blue-100 border-blue-300';
     badgeText = 'MEDIUM RISK';
     hexColor = '#2563EB';

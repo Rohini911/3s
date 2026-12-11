@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { api } from '../../services/api';
+import { classifyRiskLevel, getRiskLabel } from '../../utils/riskClassification';
 import { getRiskMarkerIcon } from './maps/mapUtils';
 import AdminNavigationModal from './maps/AdminNavigationModal';
 
@@ -88,7 +89,7 @@ export default function IncidentRadarMapView({ onNavigate }) {
       (inc.identified_hazard || '').toLowerCase().includes(query);
 
     const score = inc.ai_score || (inc.sif_precursor_assessment === 'YES' ? 85 : 45);
-    const riskCategory = score > 66 ? 'HIGH' : score >= 33 ? 'MEDIUM' : 'LOW';
+    const riskCategory = classifyRiskLevel(score);
     const matchesRisk = riskFilter === 'ALL' || riskFilter === riskCategory;
 
     return matchesSearch && matchesRisk;
@@ -478,7 +479,7 @@ export default function IncidentRadarMapView({ onNavigate }) {
             address: navigatingIncident.incident_address
           }}
           riskScore={navigatingIncident.ai_score || 80}
-          riskLevel={navigatingIncident.ai_score > 66 ? 'Critical Risk' : 'Medium Risk'}
+          riskLevel={getRiskLabel(navigatingIncident.ai_score ?? 80)}
           incidentType={navigatingIncident.report_type || 'Safety Observation'}
         />
       )}

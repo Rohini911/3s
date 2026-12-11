@@ -1,0 +1,43 @@
+{
+  "cleaned_at_utc": "2026-12-11T15:35:49.801888+00:00",
+  "raw_records_count": 604,
+  "invalid_same_hazard_investigation": {
+    "count": 17,
+    "note": "COMB-0456..COMB-0604 is the 149-row range of sif_dataset_v2.csv pairs; exactly 17 rows within COMB-0457..COMB-0604 had first_hazard == second_hazard and were removed.",
+    "removed_combination_ids": [
+      "COMB-0457",
+      "COMB-0458",
+      "COMB-0479",
+      "COMB-0490",
+      "COMB-0495",
+      "COMB-0502",
+      "COMB-0525",
+      "COMB-0532",
+      "COMB-0538",
+      "COMB-0539",
+      "COMB-0570",
+      "COMB-0577",
+      "COMB-0587",
+      "COMB-0590",
+      "COMB-0592",
+      "COMB-0597",
+      "COMB-0604"
+    ]
+  },
+  "questionable_labels_reviewed_and_adjusted": 13,
+  "excluded_for_human_review_count": 84,
+  "curated_evidence_combinations_added": 8,
+  "clean_training_records_count": 511,
+  "clean_label_distribution": {
+    "HIGH": 443,
+    "LOW": 46,
+    "CRITICAL": 12,
+    "MEDIUM": 10
+  },
+  "clean_source_distribution": {
+    "generated_checklist_permutation": 419,
+    "sif_dataset_v2_paired": 75,
+    "actual_project_sample_reports": 9,
+    "actual_checklist_observation": 8
+  }
+}

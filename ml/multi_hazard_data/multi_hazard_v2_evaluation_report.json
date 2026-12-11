@@ -1,0 +1,137 @@
+{
+  "model_version": "2.0.0",
+  "selected_model": "gradient_boosting",
+  "split_sizes": {
+    "train": 307,
+    "validation": 102,
+    "test": 102
+  },
+  "leakage_verification": {
+    "train_val_group_overlap": 0,
+    "train_test_group_overlap": 0,
+    "val_test_group_overlap": 0
+  },
+  "validation_model_comparison": {
+    "logistic_regression": {
+      "val_accuracy": 0.7549,
+      "val_macro_f1": 0.6346,
+      "val_weighted_f1": 0.819
+    },
+    "random_forest": {
+      "val_accuracy": 0.9314,
+      "val_macro_f1": 0.7027,
+      "val_weighted_f1": 0.9327
+    },
+    "gradient_boosting": {
+      "val_accuracy": 0.9314,
+      "val_macro_f1": 0.7777,
+      "val_weighted_f1": 0.9321
+    }
+  },
+  "test_metrics": {
+    "train_accuracy": 1.0,
+    "test_accuracy": 0.9314,
+    "generalization_gap": 0.0686,
+    "weighted_precision": 0.9437,
+    "weighted_recall": 0.9314,
+    "weighted_f1": 0.934,
+    "macro_f1": 0.759
+  },
+  "confusion_matrix_labels": [
+    "LOW",
+    "MEDIUM",
+    "HIGH",
+    "CRITICAL"
+  ],
+  "confusion_matrix": [
+    [
+      7,
+      0,
+      2,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      85,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      2
+    ]
+  ],
+  "classification_report": {
+    "LOW": {
+      "precision": 0.7,
+      "recall": 0.7777777777777778,
+      "f1-score": 0.7368421052631579,
+      "support": 9.0
+    },
+    "MEDIUM": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1-score": 0.6666666666666666,
+      "support": 2.0
+    },
+    "HIGH": {
+      "precision": 0.9770114942528736,
+      "recall": 0.9550561797752809,
+      "f1-score": 0.9659090909090909,
+      "support": 89.0
+    },
+    "CRITICAL": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1-score": 0.6666666666666666,
+      "support": 2.0
+    },
+    "accuracy": 0.9313725490196079,
+    "macro avg": {
+      "precision": 0.7942528735632184,
+      "recall": 0.8082084893882646,
+      "f1-score": 0.7590211323763955,
+      "support": 102.0
+    },
+    "weighted avg": {
+      "precision": 0.9436668920441741,
+      "recall": 0.9313725490196079,
+      "f1-score": 0.9339623010288645,
+      "support": 102.0
+    }
+  },
+  "feature_importances": {
+    "energy_diversity": 0.3749,
+    "family_diversity": 0.0455,
+    "has_fuel_ignition": 0.0,
+    "has_energy_exposure": 0.0023,
+    "has_energy_barrier": 0.0269,
+    "has_egress_fire": 0.1336,
+    "barrier_fail_count": 0.0245,
+    "exposure_count": 0.0005,
+    "mean_ml_prob": 0.0702,
+    "max_indiv_norm": 0.1337,
+    "mean_indiv_norm": 0.1408,
+    "group_size": 0.0471
+  },
+  "comparison_vs_existing_v1_model": {
+    "existing_v1_model": "models/multi_hazard/multi_hazard_interaction_model.joblib",
+    "v1_notes": "Binary (0/1) RandomForest trained on 835 uncleaned pairs with random split; group_size importance = 0.0.",
+    "v1_test_accuracy": 0.9581,
+    "v1_f1_score": 0.9662,
+    "v2_improvements": [
+      "4-class prediction (LOW, MEDIUM, HIGH, CRITICAL) instead of binary 0/1.",
+      "Trained on 511 validated, cleaned combinations (17 invalid same-hazard pairs removed, 13 low-energy labels corrected, 84 NEEDS_HUMAN_REVIEW excluded).",
+      "Zero source-combination leakage verified via StratifiedGroupKFold.",
+      "Includes 3-hazard combinations so group_size contributes actively."
+    ]
+  }
+}

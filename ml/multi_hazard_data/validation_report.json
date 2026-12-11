@@ -1,0 +1,476 @@
+{
+  "validated_at_utc": "2026-12-11T15:29:12.726275+00:00",
+  "total_records": 604,
+  "source_breakdown": {
+    "generated_checklist_permutation": 435,
+    "actual_project_sample_reports": 20,
+    "sif_dataset_v2_paired": 149
+  },
+  "untraceable_source_ids": [],
+  "label_distribution": {
+    "HIGH": 464,
+    "NEEDS_HUMAN_REVIEW": 90,
+    "LOW": 41,
+    "CRITICAL": 9
+  },
+  "valid_combinations_count": 576,
+  "invalid_combinations_count": 17,
+  "invalid_combinations": [
+    {
+      "combination_id": "COMB-0457",
+      "reason": "Identical first_hazard and second_hazard",
+      "hazards": [
+        "Hazardous Chemical Exposure Hazard",
+        "Hazardous Chemical Exposure Hazard"
+      ]
+    },
+    {
+      "combination_id": "COMB-0458",
+      "reason": "Identical first_hazard and second_hazard",
+      "hazards": [
+        "Suspended Load & Dropped Object Hazard",
+        "Suspended Load & Dropped Object Hazard"
+      ]
+    },
+    {
+      "combination_id": "COMB-0479",
+      "reason": "Identical first_hazard and second_hazard",
+      "hazards": [
+        "Electrical Arc Flash & Shock Hazard",
+        "Electrical Arc Flash & Shock Hazard"
+      ]
+    },
+    {
+      "combination_id": "COMB-0490",
+      "reason": "Identical first_hazard and second_hazard",
+      "hazards": [
+        "Operational Safety Observation",
+        "Operational Safety Observation"
+      ]
+    },
+    {
+      "combination_id": "COMB-0495",
+      "reason": "Identical first_hazard and second_hazard",
+      "hazards": [
+        "Lockout / Tagout (LOTO) Non-Compliance",
+        "Lockout / Tagout (LOTO) Non-Compliance"
+      ]
+    },
+    {
+      "combination_id": "COMB-0502",
+      "reason": "Identical first_hazard and second_hazard",
+      "hazards": [
+        "Suspended Load & Dropped Object Hazard",
+        "Suspended Load & Dropped Object Hazard"
+      ]
+    },
+    {
+      "combination_id": "COMB-0525",
+      "reason": "Identical first_hazard and second_hazard",
+      "hazards": [
+        "Atmospheric & Confined Space Hazard",
+        "Atmospheric & Confined Space Hazard"
+      ]
+    },
+    {
+      "combination_id": "COMB-0532",
+      "reason": "Identical first_hazard and second_hazard",
+      "hazards": [
+        "Operational Safety Observation",
+        "Operational Safety Observation"
+      ]
+    },
+    {
+      "combination_id": "COMB-0538",
+      "reason": "Identical first_hazard and second_hazard",
+      "hazards": [
+        "Operational Safety Observation",
+        "Operational Safety Observation"
+      ]
+    },
+    {
+      "combination_id": "COMB-0539",
+      "reason": "Identical first_hazard and second_hazard",
+      "hazards": [
+        "Electrical Arc Flash & Shock Hazard",
+        "Electrical Arc Flash & Shock Hazard"
+      ]
+    },
+    {
+      "combination_id": "COMB-0570",
+      "reason": "Identical first_hazard and second_hazard",
+      "hazards": [
+        "High-Pressure Line & Stored Energy Hazard",
+        "High-Pressure Line & Stored Energy Hazard"
+      ]
+    },
+    {
+      "combination_id": "COMB-0577",
+      "reason": "Identical first_hazard and second_hazard",
+      "hazards": [
+        "Atmospheric & Confined Space Hazard",
+        "Atmospheric & Confined Space Hazard"
+      ]
+    },
+    {
+      "combination_id": "COMB-0587",
+      "reason": "Identical first_hazard and second_hazard",
+      "hazards": [
+        "Work at Height & Fall Hazard",
+        "Work at Height & Fall Hazard"
+      ]
+    },
+    {
+      "combination_id": "COMB-0590",
+      "reason": "Identical first_hazard and second_hazard",
+      "hazards": [
+        "Work at Height & Fall Hazard",
+        "Work at Height & Fall Hazard"
+      ]
+    },
+    {
+      "combination_id": "COMB-0592",
+      "reason": "Identical first_hazard and second_hazard",
+      "hazards": [
+        "Operational Safety Observation",
+        "Operational Safety Observation"
+      ]
+    },
+    {
+      "combination_id": "COMB-0597",
+      "reason": "Identical first_hazard and second_hazard",
+      "hazards": [
+        "Operational Safety Observation",
+        "Operational Safety Observation"
+      ]
+    },
+    {
+      "combination_id": "COMB-0604",
+      "reason": "Identical first_hazard and second_hazard",
+      "hazards": [
+        "Operational Safety Observation",
+        "Operational Safety Observation"
+      ]
+    }
+  ],
+  "questionable_overescalated_count": 11,
+  "questionable_overescalated_samples": [
+    {
+      "combination_id": "COMB-0010",
+      "first_hazard": "Slip, Trip or Fall Risk",
+      "second_hazard": "PPE Not Used",
+      "assigned_label": "HIGH",
+      "reason": "Both hazards are low-energy surface/PPE/manual-handling factors; HIGH escalation lacks high-energy vector"
+    },
+    {
+      "combination_id": "COMB-0011",
+      "first_hazard": "Slip, Trip or Fall Risk",
+      "second_hazard": "Incorrect PPE Used",
+      "assigned_label": "HIGH",
+      "reason": "Both hazards are low-energy surface/PPE/manual-handling factors; HIGH escalation lacks high-energy vector"
+    },
+    {
+      "combination_id": "COMB-0015",
+      "first_hazard": "Slip, Trip or Fall Risk",
+      "second_hazard": "Unsafe Manual Handling",
+      "assigned_label": "HIGH",
+      "reason": "Both hazards are low-energy surface/PPE/manual-handling factors; HIGH escalation lacks high-energy vector"
+    },
+    {
+      "combination_id": "COMB-0020",
+      "first_hazard": "Slip, Trip or Fall Risk",
+      "second_hazard": "Poor Lighting",
+      "assigned_label": "HIGH",
+      "reason": "Both hazards are low-energy surface/PPE/manual-handling factors; HIGH escalation lacks high-energy vector"
+    },
+    {
+      "combination_id": "COMB-0245",
+      "first_hazard": "PPE Not Used",
+      "second_hazard": "Unsafe Manual Handling",
+      "assigned_label": "HIGH",
+      "reason": "Both hazards are low-energy surface/PPE/manual-handling factors; HIGH escalation lacks high-energy vector"
+    },
+    {
+      "combination_id": "COMB-0250",
+      "first_hazard": "PPE Not Used",
+      "second_hazard": "Uneven or Slippery Surface",
+      "assigned_label": "HIGH",
+      "reason": "Both hazards are low-energy surface/PPE/manual-handling factors; HIGH escalation lacks high-energy vector"
+    },
+    {
+      "combination_id": "COMB-0263",
+      "first_hazard": "Incorrect PPE Used",
+      "second_hazard": "Unsafe Manual Handling",
+      "assigned_label": "HIGH",
+      "reason": "Both hazards are low-energy surface/PPE/manual-handling factors; HIGH escalation lacks high-energy vector"
+    },
+    {
+      "combination_id": "COMB-0268",
+      "first_hazard": "Incorrect PPE Used",
+      "second_hazard": "Uneven or Slippery Surface",
+      "assigned_label": "HIGH",
+      "reason": "Both hazards are low-energy surface/PPE/manual-handling factors; HIGH escalation lacks high-energy vector"
+    },
+    {
+      "combination_id": "COMB-0330",
+      "first_hazard": "Unsafe Manual Handling",
+      "second_hazard": "Uneven or Slippery Surface",
+      "assigned_label": "HIGH",
+      "reason": "Both hazards are low-energy surface/PPE/manual-handling factors; HIGH escalation lacks high-energy vector"
+    },
+    {
+      "combination_id": "COMB-0331",
+      "first_hazard": "Unsafe Manual Handling",
+      "second_hazard": "Poor Lighting",
+      "assigned_label": "HIGH",
+      "reason": "Both hazards are low-energy surface/PPE/manual-handling factors; HIGH escalation lacks high-energy vector"
+    }
+  ],
+  "duplicate_report_sets_count": 0,
+  "duplicate_hazard_pairs_count": 36,
+  "duplicate_hazard_pairs_sample": [
+    {
+      "hazards": [
+        "",
+        "Atmospheric & Confined Space Hazard",
+        "Lockout / Tagout (LOTO) Non-Compliance"
+      ],
+      "count": 3,
+      "combination_ids": [
+        "COMB-0456",
+        "COMB-0471",
+        "COMB-0511"
+      ]
+    },
+    {
+      "hazards": [
+        "",
+        "Suspended Load & Dropped Object Hazard",
+        "Suspended Load & Dropped Object Hazard"
+      ],
+      "count": 2,
+      "combination_ids": [
+        "COMB-0458",
+        "COMB-0502"
+      ]
+    },
+    {
+      "hazards": [
+        "",
+        "Atmospheric & Confined Space Hazard",
+        "High-Pressure Line & Stored Energy Hazard"
+      ],
+      "count": 3,
+      "combination_ids": [
+        "COMB-0461",
+        "COMB-0505",
+        "COMB-0547"
+      ]
+    },
+    {
+      "hazards": [
+        "",
+        "Operational Safety Observation",
+        "Suspended Load & Dropped Object Hazard"
+      ],
+      "count": 2,
+      "combination_ids": [
+        "COMB-0463",
+        "COMB-0596"
+      ]
+    },
+    {
+      "hazards": [
+        "",
+        "Atmospheric & Confined Space Hazard",
+        "Excavation & Trench Collapse Hazard"
+      ],
+      "count": 3,
+      "combination_ids": [
+        "COMB-0464",
+        "COMB-0583",
+        "COMB-0594"
+      ]
+    },
+    {
+      "hazards": [
+        "",
+        "Atmospheric & Confined Space Hazard",
+        "Operational Safety Observation"
+      ],
+      "count": 9,
+      "combination_ids": [
+        "COMB-0465",
+        "COMB-0466",
+        "COMB-0485",
+        "COMB-0519",
+        "COMB-0530"
+      ]
+    },
+    {
+      "hazards": [
+        "",
+        "Excavation & Trench Collapse Hazard",
+        "Operational Safety Observation"
+      ],
+      "count": 2,
+      "combination_ids": [
+        "COMB-0467",
+        "COMB-0526"
+      ]
+    },
+    {
+      "hazards": [
+        "",
+        "Lockout / Tagout (LOTO) Non-Compliance",
+        "Work at Height & Fall Hazard"
+      ],
+      "count": 4,
+      "combination_ids": [
+        "COMB-0468",
+        "COMB-0488",
+        "COMB-0508",
+        "COMB-0518"
+      ]
+    },
+    {
+      "hazards": [
+        "",
+        "Atmospheric & Confined Space Hazard",
+        "Fall Protection / Safety Harness Non-Compliance"
+      ],
+      "count": 2,
+      "combination_ids": [
+        "COMB-0469",
+        "COMB-0522"
+      ]
+    },
+    {
+      "hazards": [
+        "",
+        "Excavation & Trench Collapse Hazard",
+        "High-Pressure Line & Stored Energy Hazard"
+      ],
+      "count": 2,
+      "combination_ids": [
+        "COMB-0474",
+        "COMB-0497"
+      ]
+    }
+  ],
+  "timestamp_24h_violations_in_v2_pairs": 149,
+  "timestamp_24h_sample": [
+    {
+      "combination_id": "COMB-0456",
+      "dates": [
+        "2015-04-07",
+        "2025-08-23"
+      ],
+      "diff_days": 3791
+    },
+    {
+      "combination_id": "COMB-0457",
+      "dates": [
+        "2023-06-11",
+        "2015-12-02"
+      ],
+      "diff_days": 2748
+    },
+    {
+      "combination_id": "COMB-0458",
+      "dates": [
+        "2023-08-16",
+        "2025-01-13"
+      ],
+      "diff_days": 516
+    },
+    {
+      "combination_id": "COMB-0459",
+      "dates": [
+        "2016-05-11",
+        "2019-06-22"
+      ],
+      "diff_days": 1137
+    },
+    {
+      "combination_id": "COMB-0460",
+      "dates": [
+        "2017-04-08",
+        "2023-01-31"
+      ],
+      "diff_days": 2124
+    }
+  ],
+  "data_leakage_findings": {
+    "shared_source_report_ids_count": 39,
+    "max_appearances_per_report_id": 30,
+    "risk": "Random train/test split will leak source reports across splits (e.g. CHK-* factors appear up to 29 times). Must use GroupShuffleSplit / connected-component grouping."
+  },
+  "missing_values_by_column": {
+    "additional_hazards": 599,
+    "energy_source": 53
+  },
+  "existing_multi_hazard_model": {
+    "exists": true,
+    "estimator_type": "RandomForestClassifier",
+    "params": {
+      "class_weight": "balanced",
+      "max_depth": 6,
+      "n_estimators": 120,
+      "random_state": 42
+    },
+    "feature_importances": [
+      0.0669,
+      0.3075,
+      0.0364,
+      0.1018,
+      0.1581,
+      0.0006,
+      0.0492,
+      0.0902,
+      0.1294,
+      0.0296,
+      0.0305,
+      0.0
+    ],
+    "recorded_metrics": {
+      "train_accuracy": 0.982,
+      "test_accuracy": 0.9581,
+      "generalization_gap": 0.024,
+      "precision": 0.9524,
+      "recall": 0.9804,
+      "f1_score": 0.9662,
+      "roc_auc": 0.9825
+    },
+    "recorded_dataset_stats": {
+      "sif_v2_pairs": 400,
+      "checklist_pairs": 435,
+      "total_samples": 835,
+      "positive_samples": 511,
+      "negative_samples": 324
+    },
+    "recorded_feature_names": [
+      "energy_diversity",
+      "family_diversity",
+      "has_fuel_ignition",
+      "has_energy_exposure",
+      "has_energy_barrier",
+      "has_egress_fire",
+      "barrier_fail_count",
+      "exposure_count",
+      "mean_ml_prob",
+      "max_indiv_norm",
+      "mean_indiv_norm",
+      "group_size"
+    ]
+  },
+  "training_readiness": {
+    "ready_as_is": false,
+    "blocking_issues": [
+      "11 low-energy checklist pairs (e.g. Slip/Trip + PPE Not Used) were over-labeled HIGH without a high-energy vector.",
+      "149 sif_dataset_v2.csv pairs violate the 24-hour window (source dates span 2015-2025, >1 day apart).",
+      "90 uncertain rows are marked NEEDS_HUMAN_REVIEW and must be excluded from supervised training.",
+      "Random split leaks shared CHK-* report IDs across train/val/test; grouped splitting is required."
+    ]
+  }
+}

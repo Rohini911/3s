@@ -13,6 +13,7 @@ import {
   Activity 
 } from 'lucide-react';
 import { getStoreState, subscribeSafetyStore } from '../../services/safetyStore';
+import { getRiskShortLabel } from '../../utils/riskClassification';
 
 export default function RiskHeatmapView() {
   const [storeState, setStoreState] = useState(getStoreState());
@@ -31,9 +32,9 @@ export default function RiskHeatmapView() {
     reports.forEach((r, idx) => {
       const plant = r.location || 'Unit 1';
       if (!zonesByPlant[plant]) zonesByPlant[plant] = [];
-      const isSIF = r.sif_precursor_assessment === 'YES' || r.risk_level === 'Critical' || (r.ai_score && r.ai_score >= 80);
+      const isSIF = r.sif_precursor_assessment === 'YES' || r.risk_level === 'Critical' || (r.ai_score && r.ai_score > 80);
       const score = r.ai_score || (isSIF ? 90 : 45);
-      const level = score >= 85 ? 'Critical' : score >= 70 ? 'High' : score >= 50 ? 'Medium' : 'Low';
+      const level = getRiskShortLabel(score);
       const color = level === 'Critical' ? 'bg-rose-50/60 text-rose-800 border-rose-200' : level === 'High' ? 'bg-amber-50/60 text-amber-800 border-amber-200' : 'bg-emerald-50/60 text-emerald-800 border-emerald-200';
       zonesByPlant[plant].push({
         id: `Z-${String(idx + 1).padStart(2, '0')}`,

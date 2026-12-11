@@ -41,6 +41,7 @@ import {
   Mic
 } from 'lucide-react';
 import { api } from '../../services/api';
+import { getRiskLabel } from '../../utils/riskClassification';
 import FullAnalysisModal from './FullAnalysisModal';
 import IncidentLocationModal from './maps/IncidentLocationModal';
 import IncidentPostAnalysisMap from './maps/IncidentPostAnalysisMap';
@@ -522,6 +523,12 @@ function calculateDynamicRiskScore(hazard, energy, exposure, barrierStatus, sifS
   } else if (/high[- ]pressure|hydraulic/.test(combText) && (exU >= 0.70 || /line of fire/.test(combText)) && bEff <= 0.40) {
     overrideFloor = 82;
   } else if (/work at height|fall from height/.test(combText) && /no harness|missing guardrail/.test(combText)) {
+    overrideFloor = 84;
+  } else if (/gas|hydrogen|flammable|hydrocarbon|lpg|methane|propane/.test(combText) && /leak|release|hiss/.test(combText) && /fire|explosion|ignition|spark|welding|hot work|exposed.*wiring|electrical hazard/.test(combText)) {
+    overrideFloor = 82;
+  } else if (/gas|hydrogen|flammable/.test(combText) && /leak|release/.test(combText) && /line[- ]of[- ]fire/.test(combText)) {
+    overrideFloor = 84;
+  } else if (/electrical/.test(combText) && /loto|lockout|permit/.test(combText)) {
     overrideFloor = 84;
   }
 
@@ -1258,7 +1265,7 @@ export default function AIAnalysisView() {
                 title: ws.title || `${ws.category} Latent Deviation`,
                 category: ws.category || 'Process Safety Management',
                 risk_score: ws.risk_score || dynamicRiskScore,
-                risk_level: ws.risk_score >= 90 ? 'High' : 'Medium',
+                risk_level: (ws.risk_score || dynamicRiskScore) > 80 ? 'High' : (ws.risk_score || dynamicRiskScore) >= 50 ? 'Medium' : 'Low',
                 energy_source: ws.energy_source || finalResult.energy_source,
                 barrier_status: ws.barrier_status || finalResult.barrier_status,
                 potential_sif_precursor: ws.potential_sif_precursor || `Potential SIF Precursor escalation toward ${finalResult.hazard}`,
@@ -2091,10 +2098,7 @@ export default function AIAnalysisView() {
                       address: analysisResult.incident_address || analysisResult.incident_location_name || analysisResult.location || location || 'Unit 1'
                     }}
                     riskScore={analysisResult.risk_score}
-                    riskLevel={
-                      analysisResult.risk_score > 66 ? 'High Risk' :
-                      analysisResult.risk_score >= 33 ? 'Medium Risk' : 'Low Risk'
-                    }
+                    riskLevel={getRiskLabel(analysisResult.risk_score)}
                     incidentType={analysisResult.classification || reportType}
                     reportName={analysisResult.report_name}
                     onNavigate={isAdmin ? () => setShowAdminNavModal(true) : undefined}
@@ -2380,10 +2384,7 @@ export default function AIAnalysisView() {
           address: analysisResult?.incident_address || analysisResult?.location || location || 'Unit 1'
         }}
         riskScore={analysisResult?.risk_score || 50}
-        riskLevel={
-          (analysisResult?.risk_score || 50) > 66 ? 'High Risk' :
-          (analysisResult?.risk_score || 50) >= 33 ? 'Medium Risk' : 'Low Risk'
-        }
+        riskLevel={getRiskLabel(analysisResult?.risk_score ?? 50)}
         incidentType={analysisResult?.classification || reportType}
       />
 

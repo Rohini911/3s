@@ -83,7 +83,7 @@ def detect_all_hazards(text: str) -> List[str]:
         detected.append("Work at Height & Fall Hazard")
 
     # 8. Gas & Hydrocarbon Leakage / Flammable Atmosphere
-    if re.search(r'\b(hydrocarbon|gas is leaking|gas leak|gas leakage|gas odor|smell of gas|flammable gas|hissing)\b', lower_text):
+    if re.search(r'\b(hydrocarbon|gas is leaking|gas leak|gas leakage|gas or chemical leak|gas odor|smell of gas|flammable gas|hissing)\b', lower_text):
         if "Atmospheric & Confined Space Hazard" not in detected:
             detected.append("Gas Leakage & Flammable Atmosphere")
 

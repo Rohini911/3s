@@ -178,7 +178,7 @@ class TestGatedMonotonicScoring(unittest.TestCase):
             return_breakdown=True
         )
         self.assertGreaterEqual(score1, 88)
-        self.assertEqual(b1["risk_tier"], "Critical")
+        self.assertEqual(b1["risk_tier"], "High")
         self.assertIn("LOTO Bypassed", b1["override_rule_applied"])
 
         # 2. Unmonitored Confined Space Entry (Floor: 86)
@@ -191,7 +191,7 @@ class TestGatedMonotonicScoring(unittest.TestCase):
             return_breakdown=True
         )
         self.assertGreaterEqual(score2, 86)
-        self.assertEqual(b2["risk_tier"], "Critical")
+        self.assertEqual(b2["risk_tier"], "High")
         self.assertIn("Unmonitored Confined Space Entry", b2["override_rule_applied"])
 
         # 3. High-Voltage Live Conductor Direct Exposure (Floor: 86)
@@ -204,7 +204,7 @@ class TestGatedMonotonicScoring(unittest.TestCase):
             return_breakdown=True
         )
         self.assertGreaterEqual(score3, 86)
-        self.assertEqual(b3["risk_tier"], "Critical")
+        self.assertEqual(b3["risk_tier"], "High")
         self.assertIn("High-Voltage Live Conductor Direct Exposure", b3["override_rule_applied"])
 
         # 4. Personnel Positioned in Suspended Load Drop Zone (Floor: 84)
@@ -217,7 +217,7 @@ class TestGatedMonotonicScoring(unittest.TestCase):
             return_breakdown=True
         )
         self.assertGreaterEqual(score4, 84)
-        self.assertEqual(b4["risk_tier"], "Critical")
+        self.assertEqual(b4["risk_tier"], "High")
         self.assertIn("Suspended Load Drop Zone", b4["override_rule_applied"])
 
         # 5. High-Pressure Stored Energy Line-of-Fire (Floor: 82)
@@ -230,7 +230,7 @@ class TestGatedMonotonicScoring(unittest.TestCase):
             return_breakdown=True
         )
         self.assertGreaterEqual(score5, 82)
-        self.assertIn(b5["risk_tier"], ["Very High", "Critical"])
+        self.assertEqual(b5["risk_tier"], "High")
         self.assertIn("High-Pressure Stored Energy Line-of-Fire", b5["override_rule_applied"])
 
         # 6. Unprotected Work at Height Fall Hazard (Floor: 84)
@@ -243,7 +243,7 @@ class TestGatedMonotonicScoring(unittest.TestCase):
             return_breakdown=True
         )
         self.assertGreaterEqual(score6, 84)
-        self.assertEqual(b6["risk_tier"], "Critical")
+        self.assertEqual(b6["risk_tier"], "High")
         self.assertIn("Unprotected Work at Height", b6["override_rule_applied"])
 
     def test_legacy_feature_flag(self):

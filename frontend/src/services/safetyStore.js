@@ -910,7 +910,7 @@ export function addWeakSignalToBoard(newSignal) {
       ...newSignal,
       source_reports: combinedReports,
       risk_score: Math.max(existing.risk_score || 0, newSignal.risk_score || 0),
-      risk_level: (newSignal.risk_score >= 90 || existing.risk_score >= 90) ? 'High' : (newSignal.risk_level || existing.risk_level)
+      risk_level: (Math.max(existing.risk_score || 0, newSignal.risk_score || 0) > 80) ? 'High' : (newSignal.risk_level || existing.risk_level)
     };
     updatedSignals = [...current];
     updatedSignals[existingIdx] = savedSignal;
@@ -921,7 +921,7 @@ export function addWeakSignalToBoard(newSignal) {
       signal_id: newSignal.signal_id || `WS-0${nextNum}`,
       title: newSignal.title,
       category: newSignal.category || 'Process Safety Management',
-      risk_level: newSignal.risk_level || (newSignal.risk_score >= 90 ? 'High' : 'Medium'),
+      risk_level: newSignal.risk_level || ((newSignal.risk_score || 88) > 80 ? 'High' : (newSignal.risk_score || 88) >= 50 ? 'Medium' : 'Low'),
       risk_score: newSignal.risk_score || 88,
       first_detected_date: newSignal.first_detected_date || getTodayDateString(),
       source: newSignal.source || 'Live AI Observation Detection',
