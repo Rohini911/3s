@@ -63,11 +63,11 @@ def analyze_energy_and_exposure(text: str) -> Dict[str, Any]:
 
     # 6. THERMAL (exclude 'line of fire' and negated fire)
     thermal_text = re.sub(r'\bline[- ]of[- ]fire\b', '', check_text)
-    if re.search(r'\b(thermal|fire|flame|flames|erupted|smoke|smoldering|hot work|welding|cutting torch|furnace|boiler|hot surface|molten|flash fire|steam burn|steam escaping|damaged insulation|heat|burn|burning smell|burning odor|overheating|overheat|heat exposure|explosion|fire / explosion risk|fire or explosion risk)\b', thermal_text):
+    if re.search(r'\b(thermal|fire|flame|flames|erupted|smoke|smoldering|hot work|welding|cutting torch|furnace|boiler|hot surface|molten|flash fire|steam burn|steam escaping|damaged insulation|heat|burn|burning smell|burning odor|overheating|overheat|heat exposure|explosion|ignition|fire / explosion risk|fire or explosion risk)\b', thermal_text):
         detected_sources.append("THERMAL")
 
     # 7. CHEMICAL (Corrosive / Hazardous liquid or chemical/vapour exposure)
-    if re.search(r'\b(chemical|acid|caustic|corrosive|corrosion|vapour|vapor|chemical spill|toxic spill|chemical drum|solvent|hydrocarbon|gas smell|gas odor|gas leak|outlet valve|oil or chemical spill)\b', lower_text) and "TOXIC / ATMOSPHERIC" not in detected_sources:
+    if re.search(r'\b(chemical|acid|caustic|corrosive|corrosion|vapour|vapor|chemical spill|toxic spill|chemical drum|solvent|hydrocarbon|hydrogen|gas smell|gas odor|gas leak|outlet valve|oil or chemical spill)\b', lower_text) and "TOXIC / ATMOSPHERIC" not in detected_sources:
         detected_sources.append("CHEMICAL")
 
     # Category determination

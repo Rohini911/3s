@@ -92,13 +92,13 @@ def detect_all_hazards(text: str) -> List[str]:
         detected.append("Work at Height & Fall Hazard")
 
     # 8. Gas & Hydrocarbon Leakage / Flammable Atmosphere
-    if re.search(r'\b(hydrocarbon|lpg|propane|butane|lng|cng|natural gas|gas is leaking|gas leak\w*|continuous.*leak|gas odor|gas smell|smell of gas|flammable gas|hissing|gas detector|gas detection|activated an alarm|vapour formation|vapor formation|vapour accumulation|vapor accumulation|fuel vapour|fuel vapor)\b', check_text):
+    if re.search(r'\b(hydrocarbon|hydrogen|lpg|propane|butane|lng|cng|natural gas|gas is leaking|gas leak\w*|continuous.*leak|gas odor|gas smell|smell of gas|flammable gas|hissing|gas detector|gas detection|activated an alarm|vapour formation|vapor formation|vapour accumulation|vapor accumulation|fuel vapour|fuel vapor)\b', check_text):
         if "Atmospheric & Confined Space Hazard" not in detected:
             detected.append("Gas Leakage & Flammable Atmosphere")
 
     # 9. Fire & Thermal / Explosion Hazard (exclude 'line of fire' and negated fire)
     fire_text = re.sub(r'\bline[- ]of[- ]fire\b', '', check_text)
-    if re.search(r'\b(fire|flames|erupted|fire outbreak|heavy fire|smoke|hot work|welding|sparks|combustible|flammable liquid|flash fire|burn|heat exposure|thermal|explosion|smoldering)\b', fire_text):
+    if re.search(r'\b(fire|flames|erupted|fire outbreak|heavy fire|smoke|hot work|welding|sparks|ignition|combustible|flammable liquid|flash fire|burn|heat exposure|thermal|explosion|smoldering)\b', fire_text):
         detected.append("Fire & Thermal Ignition Hazard")
 
     # 9b. Equipment Overheating & Mechanical Degradation

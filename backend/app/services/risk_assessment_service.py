@@ -243,14 +243,29 @@ def extract_structured_hazard_profile(
     )
     is_smoke_uncertain = not is_actual_uncontrolled_fire and not is_small_controlled_fire and bool(re.search(r"\bsmoke\b", t))
 
-    has_gas = bool(re.search(r"\b(hydrocarbon|lpg|propane|butane|lng|cng|natural gas|gas smell|gas odor|gas leak|gas leakage|flammable gas|methane|h2s|vapour|vapor|fuel vapour|fuel vapor)\b", t))
+    has_gas = bool(re.search(r"\b(hydrocarbon|hydrogen|lpg|propane|butane|lng|cng|natural gas|gas smell|gas odor|gas leak|gas leakage|gas or chemical leak|flammable gas|methane|h2s|vapour|vapor|fuel vapour|fuel vapor)\b", t))
     has_continuous_gas_alarm = has_gas and bool(re.search(r"\b(continuous|activated an alarm|gas.*alarm|across the surrounding area)\b", t))
     has_chemical = bool(re.search(r"\b(chemical|acid|caustic|corrosive|toxic|solvent|outlet valve)\b", t))
     has_ignition = (not is_fire_contained) and bool(re.search(r"\b(welding|hot work|sparks|ignition|fire|flame|flames|burning smell|burning odor|arc flash|explosion)\b", re.sub(r"\bline[- ]of[- ]fire\b", "", t)))
     has_overheat = bool(re.search(r"\b(overheating|overheat|burning smell|burning odor|unusual vibration|grinding|motor assembly)\b", t))
     has_electrical = (not is_minor_cover_or_hinge) and bool(re.search(r"\b(11kv|415v|high voltage|switchgear|live wire|exposed wiring|energized|arc flash|loto|lockout)\b", t))
     has_pressure = (not is_minor_controlled_drip) and bool(re.search(r"\b(high[- ]pressure|pressurized|steam|steam escaping|hydraulic|pneumatic|mawp|blowout)\b", t))
-    has_height_load = bool(re.search(r"\b(work at height|missing grating|open void|suspended load|dropped object|crane|rigging|fall from height)\b", t))
+    has_height_load = bool(re.search(r"\b(work at height|working at height|missing grating|open void|suspended load|dropped object|crane|rigging|fall from height)\b", t))
+    has_line_of_fire = bool(re.search(r"\b(line[- ]of[- ]fire|drop\s*zone|under\s+(?:suspended\s+)?load|fall\s+path|struck[- ]by|pinch\s+point)\b", t))
+    has_confined = bool(re.search(r"\b(confined\s+space|tank\s+entry|vessel\s+entry|manhole|enclosed\s+space)\b", t))
+    has_blocked_exit = bool(re.search(r"\b(blocked\s+(?:emergency\s+)?exit|obstructed\s+exit|fire\s+door\s+blocked|egress\s+blocked)\b", t))
+    active_hazard_dimensions = sum([
+        has_gas,
+        has_chemical and not has_gas,
+        has_ignition,
+        has_overheat and not has_ignition,
+        has_electrical,
+        has_pressure,
+        has_height_load,
+        has_line_of_fire,
+        has_confined,
+        has_blocked_exit,
+    ])
 
     # Evidence extraction (only factual indicators present in text)
     evidence: List[str] = []
@@ -324,8 +339,12 @@ def extract_structured_hazard_profile(
     if re.search(r"\b(zero worker exposure|zero exposure|no exposure|caught pre-use)\b", t_raw):
         exposed_workers = "Zero / none reported"
         exposure_level = "NONE"
-    elif re.search(r"\b(trapped|workers|crew|operators|technicians|maintenance|riggers|people|occupied|lift|elevator)\b", t):
-        exposed_workers = "Personnel/occupants present in or near hazard zone (exact headcount not specified)"
+    elif has_line_of_fire or re.search(r"\b(trapped|workers|crew|operators|technicians|maintenance|riggers|people|occupied|lift|elevator)\b", t):
+        exposed_workers = (
+            "Worker positioned in direct line-of-fire / danger zone"
+            if has_line_of_fire
+            else "Personnel/occupants present in or near hazard zone (exact headcount not specified)"
+        )
         exposure_level = "HIGH"
     else:
         exposed_workers = "Unknown (not specified in report)"
@@ -360,10 +379,10 @@ def extract_structured_hazard_profile(
     elif is_actual_uncontrolled_fire:
         severity_level, likelihood_level = 5, 5
     else:
-        # Severity 1..5 from hazard nature
-        if (has_gas and has_ignition) or has_continuous_gas_alarm or ("explosion" in t) or (has_pressure and "steam" in t):
+        # Severity 1..5 from hazard nature & multi-hazard interactions
+        if (has_gas and (has_ignition or has_line_of_fire or has_confined)) or (has_ignition and has_blocked_exit) or has_continuous_gas_alarm or ("explosion" in t) or (has_pressure and "steam" in t):
             severity_level = 5
-        elif has_gas or has_pressure or has_electrical or has_height_load or (has_chemical and ("vapour" in t or "vapor" in t or "corrosion" in t)):
+        elif active_hazard_dimensions >= 2 or has_gas or has_pressure or has_electrical or has_height_load or (has_chemical and ("vapour" in t or "vapor" in t or "corrosion" in t)):
             severity_level = 4
         elif has_overheat and ("burning" in t or "vibration" in t):
             severity_level = 4
@@ -375,9 +394,9 @@ def extract_structured_hazard_profile(
         # Likelihood 1..5 from control failures, escalation, and active release
         if b_status == "BARRIER_PRESENT":
             likelihood_level = 2
-        elif len(control_failures) >= 2 or (len(control_failures) >= 1 and len(escalation_indicators) >= 1):
+        elif len(control_failures) >= 2 or (len(control_failures) >= 1 and len(escalation_indicators) >= 1) or (has_gas and has_line_of_fire):
             likelihood_level = 5
-        elif len(control_failures) == 1 or len(escalation_indicators) >= 1 or has_gas or has_overheat:
+        elif len(control_failures) == 1 or len(escalation_indicators) >= 1 or has_gas or has_overheat or active_hazard_dimensions >= 2:
             likelihood_level = 4
         else:
             likelihood_level = 3
@@ -415,6 +434,11 @@ def extract_structured_hazard_profile(
             "has_overheat": has_overheat,
             "has_pressure": has_pressure,
             "has_electrical": has_electrical,
+            "has_height_load": has_height_load,
+            "has_line_of_fire": has_line_of_fire,
+            "has_confined": has_confined,
+            "has_blocked_exit": has_blocked_exit,
+            "active_hazard_dimensions": active_hazard_dimensions,
         },
     }
 
@@ -433,7 +457,7 @@ def compute_deterministic_score(extraction: Dict[str, Any], emergency: Dict[str,
     # Deterministic adjustments (capped at 25 total)
     exposure_adj = 0
     if extraction["exposure_level"] == "HIGH" and not flags["is_minor_cover_or_hinge"] and not flags["is_minor_controlled_drip"]:
-        exposure_adj = 6 if re.search(r"\b(lift|elevator|occupied|trapped|welding|workers)\b", t) else 4
+        exposure_adj = 6 if (flags.get("has_line_of_fire") or re.search(r"\b(lift|elevator|occupied|trapped|welding|workers)\b", t)) else 4
 
     control_adj = min(10, len(extraction["safety_control_failures"]) * 4)
     escalation_adj = min(8, len(extraction["escalation_indicators"]) * 4)
@@ -454,9 +478,24 @@ def compute_deterministic_score(extraction: Dict[str, Any], emergency: Dict[str,
     elif flags["is_small_controlled_fire"]:
         synergy_adj = 4
         synergy_reasons.append("Actual fire occurred, mitigated by immediate extinguishment")
+    elif flags["has_gas"] and flags["has_line_of_fire"]:
+        synergy_adj = 20 if flags["has_ignition"] else 18
+        synergy_reasons.append("Flammable/hydrogen gas release combined with direct line-of-fire exposure (high fatality potential)")
     elif flags["has_gas"] and flags["has_ignition"]:
         synergy_adj = 10
         synergy_reasons.append("Flammable gas/vapour release combined with active ignition source")
+    elif flags.get("has_confined") and flags["has_gas"]:
+        synergy_adj = 16
+        synergy_reasons.append("Flammable/toxic gas release inside confined space")
+    elif flags.get("has_blocked_exit") and (flags["has_ignition"] or flags["has_gas"]):
+        synergy_adj = 18
+        synergy_reasons.append("Fire or gas hazard with blocked emergency egress")
+    elif flags.get("has_height_load") and flags.get("has_line_of_fire"):
+        synergy_adj = 14
+        synergy_reasons.append("Dropped/suspended load or height hazard combined with line-of-fire exposure")
+    elif flags["has_chemical"] and flags.get("has_line_of_fire"):
+        synergy_adj = 14
+        synergy_reasons.append("Hazardous chemical release combined with line-of-fire exposure")
     elif flags.get("has_continuous_gas_alarm") and len(extraction["safety_control_failures"]) >= 1:
         synergy_adj = 10
         synergy_reasons.append("Continuous flammable gas release with alarm activation, failed isolation, and fire/explosion accumulation risk")
@@ -469,6 +508,9 @@ def compute_deterministic_score(extraction: Dict[str, Any], emergency: Dict[str,
     elif flags["has_pressure"] and len(extraction["escalation_indicators"]) >= 1:
         synergy_adj = 10
         synergy_reasons.append("Escalating high-pressure steam/line failure while operational")
+    elif flags.get("active_hazard_dimensions", 1) >= 2:
+        synergy_adj = min(14, 6 + 3 * (flags["active_hazard_dimensions"] - 1))
+        synergy_reasons.append(f"{flags['active_hazard_dimensions']} interacting hazard factors detected")
 
     # Total deterministic score (0-100)
     raw_total = base_matrix_score + exposure_adj + control_adj + escalation_adj + synergy_adj
